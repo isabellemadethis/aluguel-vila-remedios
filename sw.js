@@ -1,4 +1,4 @@
-const CACHE = "viviane-aluguel-v2";
+const CACHE = "viviane-aluguel-v3";
 const ASSETS = [
   "./",
   "./index.html",
@@ -29,7 +29,6 @@ self.addEventListener("fetch", event => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Navegação HTML: rede primeiro, cache como reserva offline
   if (req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html")) {
     event.respondWith(
       fetch(req)
@@ -45,7 +44,6 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  // Ícones e manifest: cache primeiro com atualização em segundo plano
   event.respondWith(
     caches.match(req).then(cached => {
       const net = fetch(req).then(res => {

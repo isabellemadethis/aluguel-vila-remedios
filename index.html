@@ -8,8 +8,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Aluguel Apê">
-<title>Plano de Aluguel · Viviane · Vila dos Remédios</title>
+<meta name="apple-mobile-web-app-title" content="Meus Imóveis">
+<title>Imóveis da Viviane · Gestão, Obra e Aluguel</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
@@ -40,111 +40,165 @@ body{background:var(--fundo);color:var(--tx);font:400 15px/1.55 var(--sans);-web
 button,input,select{font-family:inherit;color:inherit}
 a{color:var(--ac-tx);text-decoration:none}
 
-/* ===== SHELL RESPONSIVO (MOBILE-FIRST + SIDEBAR DESKTOP) ===== */
-.shell{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr;min-height:100dvh}
+/* ===== SHELL ===== */
+.shell{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr;min-height:100dvh}
 .sidebar{display:none}
-.main{padding:20px 16px calc(92px + env(safe-area-inset-bottom, 0px));min-width:0}
+.main{padding:18px 16px calc(94px + env(safe-area-inset-bottom, 0px));min-width:0}
 
-/* Topbar compacta mobile */
-.top-mobile{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:20px}
+.top-mobile{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
 .rot{font:500 11px/1.1 var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--tx2);display:block}
-.page-title{font:500 28px/1.12 var(--serif);letter-spacing:-.02em;margin-top:4px;color:var(--tx)}
+.page-title{font:500 26px/1.12 var(--serif);letter-spacing:-.02em;margin-top:4px;color:var(--tx)}
 .page-title b{font-weight:500;color:var(--ac)}
 .page-sub{font-size:13.5px;color:var(--tx2);margin-top:4px}
 
-/* Bottom Nav mobile */
-.bnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--borda);padding:8px 12px calc(10px + env(safe-area-inset-bottom, 0px));display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.bnav button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 4px;border-radius:14px;font:500 11px/1 var(--sans);color:var(--tx2);cursor:pointer;transition:background 150ms ease,color 150ms ease;min-height:48px}
-.bnav button svg{width:20px;height:20px;stroke-width:1.8}
+/* Seletor global de imóveis no topo */
+.prop-bar{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px}
+.prop-bar::-webkit-scrollbar{display:none}
+.prop-bar button{flex:none;border:1px solid var(--borda);background:var(--card);border-radius:999px;padding:9px 13px;font:500 12.5px/1 var(--sans);color:var(--tx2);cursor:pointer;transition:all 150ms ease;white-space:nowrap;min-height:38px}
+.prop-bar button.ativo{background:var(--tx);color:var(--fundo);border-color:var(--tx);font-weight:600}
+.prop-bar button.add{background:var(--ac-soft);color:var(--ac-tx);border-color:transparent;font-weight:600}
+
+/* Bottom Nav 5 abas */
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--borda);padding:7px 6px calc(9px + env(safe-area-inset-bottom, 0px));display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.bnav button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 2px;border-radius:12px;font:500 10.5px/1 var(--sans);color:var(--tx2);cursor:pointer;transition:background 150ms ease,color 150ms ease;min-height:48px;white-space:nowrap}
+.bnav button svg{width:19px;height:19px;stroke-width:1.8}
 .bnav button.on{background:var(--ac-soft);color:var(--ac-tx);font-weight:600}
 
-/* Telas / Views */
 .view{display:none}
 .view.ativa{display:block}
 
-/* ===== CARDS E SUPERFÍCIES ===== */
-.card{background:var(--card);border-radius:24px;box-shadow:var(--sombra);padding:20px;margin-bottom:16px;min-width:0}
+/* ===== CARDS ===== */
+.card{background:var(--card);border-radius:24px;box-shadow:var(--sombra);padding:20px;margin-bottom:14px;min-width:0}
 .card.esc{background:var(--tx);color:var(--fundo)}
-.card.esc .rot,.card.esc .muted{color:rgba(248,247,244,.72)}
+.card.esc .rot,.card.esc .muted,.card.esc .small{color:rgba(248,247,244,.72)}
 .card.s2{background:var(--s2);box-shadow:none}
-.card-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
 h2.sec-t{font:600 17px/1.25 var(--sans);letter-spacing:-.01em}
 .muted{color:var(--tx2);font-size:13.5px}
 .small{font-size:13px;color:var(--tx2)}
 
 /* Chips e Botões */
-.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;background:var(--s2);font:500 12.5px/1 var(--sans);color:var(--tx);white-space:nowrap;flex:none}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:6px 11px;background:var(--s2);font:500 12px/1 var(--sans);color:var(--tx);white-space:nowrap;flex:none}
 .chip.ok{background:var(--ac-soft);color:var(--ac-tx)}
 .chip.alerta{background:var(--alerta-soft);color:var(--alerta)}
 .chip.esc{background:var(--tx);color:var(--fundo)}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 18px;background:var(--tx);color:var(--fundo);font:600 14px/1 var(--sans);cursor:pointer;transition:transform 150ms ease,opacity 150ms ease,background 150ms ease;white-space:nowrap;min-height:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:999px;padding:12px 17px;background:var(--tx);color:var(--fundo);font:600 13.5px/1 var(--sans);cursor:pointer;transition:transform 150ms ease,opacity 150ms ease;white-space:nowrap;min-height:44px}
 .btn:hover{opacity:.92}
 .btn:active{transform:scale(.98)}
 .btn.ac{background:var(--ac);color:#fff}
 .btn.sua{background:var(--s2);color:var(--tx);font-weight:500}
 .btn.wpp{background:#1F7A4D;color:#fff}
-.btn.sm{padding:10px 14px;font-size:13px;min-height:38px}
+.btn.danger{background:var(--alerta-soft);color:var(--alerta);font-weight:600}
+.btn.sm{padding:9px 13px;font-size:12.5px;min-height:36px}
 .btn.full{width:100%}
 
 /* Segmentado */
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--s2);padding:4px;border-radius:999px;margin-bottom:16px}
-.seg.tri{grid-template-columns:repeat(3,1fr)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--s2);padding:4px;border-radius:999px;margin-bottom:14px}
 .seg button{border:0;background:transparent;border-radius:999px;padding:10px 8px;font:500 13px/1.1 var(--sans);color:var(--tx2);cursor:pointer;transition:background 200ms var(--ease),color 200ms var(--ease);min-height:40px}
 .seg button.ativo{background:var(--card);color:var(--tx);font-weight:600;box-shadow:0 2px 8px rgba(28,27,24,.08)}
 
-/* ===== ANEL DE PROGRESSO ===== */
-.prog-row{display:flex;align-items:center;gap:16px}
-.anel{--p:0;width:62px;height:62px;flex:none;position:relative}
-.anel svg{transform:rotate(-90deg);display:block;width:62px;height:62px}
-.anel circle{fill:none;stroke-width:5.5}
-.anel .tr{stroke:var(--s2)}
-.anel .v{stroke:var(--ac);stroke-linecap:round;stroke-dasharray:150.8;stroke-dashoffset:calc(150.8 - 150.8 * var(--p) / 100);transition:stroke-dashoffset 700ms var(--ease)}
-.anel b{position:absolute;inset:0;display:grid;place-items:center;font:700 14px/1 var(--sans)}
-.next-box{margin-top:14px;padding-top:14px;border-top:1px solid var(--borda);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* ===== KPIs & BARRAS ===== */
+.hero-num{font:700 38px/1.02 var(--sans);letter-spacing:-.025em;margin-top:6px}
+.hero-num small{font:500 14px/1 var(--sans);opacity:.7;margin-left:3px}
+.kpi-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.kpi-box{background:rgba(248,247,244,.1);border-radius:14px;padding:12px;min-width:0}
+.kpi-box strong{display:block;font:700 17px/1.2 var(--sans);margin-top:4px;color:var(--fundo)}
+.kpi-box.claro{background:var(--fundo);border:1px solid var(--borda)}
+.kpi-box.claro strong{color:var(--tx)}
 
-/* ===== SIMULADOR ===== */
-.hero-num{font:700 40px/1.02 var(--sans);letter-spacing:-.025em;margin-top:6px}
-.hero-num small{font:500 15px/1 var(--sans);opacity:.68;margin-left:3px}
-.inputs-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.inputs-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.inputs-2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .inp-box{background:var(--fundo);border:1px solid var(--borda);border-radius:14px;padding:10px 12px;min-width:0;transition:border-color 150ms ease,background 150ms ease}
 .inp-box:focus-within{border-color:var(--ac);background:#fff}
 .inp-box label{display:block;font:500 10.5px/1 var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .inp-box input,.inp-box select{width:100%;border:0;background:transparent;font:600 15px/1.25 var(--sans);color:var(--tx);outline:none;min-width:0}
 
-/* Barras comparativas */
-.barras{display:grid;gap:10px;margin-top:16px}
-.bar{position:relative;height:56px;border-radius:16px;background:var(--s2);overflow:hidden}
-.bar .f{position:absolute;inset:0 auto 0 0;width:var(--p);border-radius:16px;transition:width 600ms var(--ease)}
+.barras{display:grid;gap:10px;margin-top:14px}
+.bar{position:relative;height:52px;border-radius:15px;background:var(--s2);overflow:hidden}
+.bar .f{position:absolute;inset:0 auto 0 0;width:var(--p);border-radius:15px;transition:width 500ms var(--ease)}
 .bar .f.ac{background:var(--ac)}
 .bar .f.esc{background:var(--tx)}
-.bar .t{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 14px;gap:10px;font:500 13.5px/1.15 var(--sans);color:#fff}
-.bar .t small{display:block;font:400 11.5px/1.2 var(--sans);opacity:.82;margin-top:2px}
-.bar .val-pill{background:rgba(255,255,255,.94);color:var(--tx);padding:6px 11px;border-radius:999px;font:700 13.5px/1 var(--sans);white-space:nowrap;flex:none}
+.bar .t{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 13px;gap:8px;font:500 13px/1.15 var(--sans);color:#fff}
+.bar .t small{display:block;font:400 11px/1.2 var(--sans);opacity:.82;margin-top:2px}
+.bar .val-pill{background:rgba(255,255,255,.94);color:var(--tx);padding:5px 10px;border-radius:999px;font:700 13px/1 var(--sans);white-space:nowrap;flex:none}
 .bar.claro .t{color:var(--tx)}
 
+.mini-stat{background:var(--fundo);border-radius:14px;padding:12px;min-width:0}
+.mini-stat strong{display:block;font:600 16.5px/1.2 var(--sans);margin-top:4px;color:var(--tx)}
 .resumo-linha{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--borda)}
-.mini-stat{background:var(--fundo);border-radius:14px;padding:12px}
-.mini-stat strong{display:block;font:600 17px/1.2 var(--sans);margin-top:4px;color:var(--tx)}
 
-/* ===== SELETOR DAS 3 GARANTIAS ===== */
+/* Anel */
+.prog-row{display:flex;align-items:center;gap:14px}
+.anel{--p:0;width:60px;height:60px;flex:none;position:relative}
+.anel svg{transform:rotate(-90deg);display:block;width:60px;height:60px}
+.anel circle{fill:none;stroke-width:5.5}
+.anel .tr{stroke:var(--s2)}
+.anel .v{stroke:var(--ac);stroke-linecap:round;stroke-dasharray:150.8;stroke-dashoffset:calc(150.8 - 150.8 * var(--p) / 100);transition:stroke-dashoffset 600ms var(--ease)}
+.anel b{position:absolute;inset:0;display:grid;place-items:center;font:700 13.5px/1 var(--sans)}
+.next-box{margin-top:14px;padding-top:14px;border-top:1px solid var(--borda);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* Cards da Carteira */
+.imv-card{background:var(--card);border-radius:20px;box-shadow:var(--sombra);padding:16px;margin-bottom:12px;border:1.5px solid transparent;cursor:pointer;transition:border-color 150ms ease}
+.imv-card:hover{border-color:var(--ac)}
+.imv-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.imv-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--borda)}
+.imv-meta small{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--tx2)}
+.imv-meta b{display:block;font:600 14px/1.25 var(--sans);margin-top:2px}
+.mini-bar{height:7px;border-radius:999px;background:var(--s2);overflow:hidden;margin-top:12px}
+.mini-bar i{display:block;height:100%;width:var(--p);background:var(--ac);border-radius:999px;transition:width 500ms var(--ease)}
+
+/* ===== OBRA & COTAÇÕES ===== */
+.amb-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 4px 8px}
+.amb-head span{font:600 11.5px/1 var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--tx2)}
+.amb-head b{font:700 13px/1 var(--sans);color:var(--tx)}
+
+.obra-it{background:var(--card);border-radius:18px;box-shadow:var(--sombra);padding:14px;margin-bottom:10px}
+.obra-row{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;align-items:center}
+.obra-nome{font:600 14.5px/1.3 var(--sans);color:var(--tx)}
+.obra-loja{font-size:12.5px;color:var(--tx2);margin-top:2px}
+.preco-inp{display:flex;align-items:center;gap:4px;background:var(--fundo);border:1px solid var(--borda);border-radius:12px;padding:8px 9px}
+.preco-inp:focus-within{border-color:var(--ac);background:#fff}
+.preco-inp span{font:600 12px/1 var(--sans);color:var(--tx2)}
+.preco-inp input{width:100%;border:0;background:transparent;font:700 14.5px/1.1 var(--sans);text-align:right;outline:none;min-width:0}
+
+.obra-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--borda);flex-wrap:wrap}
+.st-btn{border:0;border-radius:999px;padding:7px 11px;font:600 12px/1 var(--sans);cursor:pointer;transition:transform 120ms ease}
+.st-btn:active{transform:scale(.96)}
+.st-btn.cotando{background:var(--s2);color:var(--tx)}
+.st-btn.comprado{background:var(--alerta-soft);color:var(--alerta)}
+.st-btn.instalado{background:var(--ac-soft);color:var(--ac-tx)}
+.obra-actions-r{display:flex;align-items:center;gap:10px}
+.txt-btn{border:0;background:transparent;font:600 12px/1 var(--sans);color:var(--ac-tx);cursor:pointer;padding:6px 2px}
+.txt-btn.del{color:var(--tx2);font-weight:500}
+.txt-btn.del.conf{color:var(--alerta);font-weight:700}
+
+.cot-box{margin-top:10px;padding:12px;background:var(--fundo);border-radius:14px;border:1px solid var(--borda)}
+.cot-opt{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--borda);font-size:13px}
+.cot-opt:last-of-type{border-bottom:0}
+.cot-add-row{display:grid;grid-template-columns:1fr 94px auto;gap:6px;margin-top:10px}
+.cot-add-row input{background:var(--card);border:1px solid var(--borda);border-radius:10px;padding:8px 9px;font-size:13px;outline:none;min-width:0}
+.cot-add-row input:focus{border-color:var(--ac)}
+
+.cat-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.cat-pill{display:inline-flex;align-items:center;gap:6px;background:var(--fundo);border:1px solid var(--borda);border-radius:999px;padding:6px 11px;font:500 12px/1 var(--sans)}
+
+/* ===== GARANTIAS, CAMINHOS, CHECKLIST, MODELOS ===== */
 .gar-grid{display:grid;gap:10px;margin-top:12px}
 .gar-opt{border:1.5px solid var(--borda);background:var(--fundo);border-radius:16px;padding:14px;text-align:left;cursor:pointer;transition:border-color 150ms ease,background 150ms ease;width:100%}
 .gar-opt.sel{border-color:var(--ac);background:var(--card);box-shadow:0 0 0 3px var(--ac-soft)}
 .gar-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
 .gar-top strong{font:600 14.5px/1.25 var(--sans);color:var(--tx)}
 .gar-desc{font-size:13px;color:var(--tx2);line-height:1.45}
-.gar-parcelas{margin-top:12px;padding-top:12px;border-top:1px solid var(--borda);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.gar-parcelas{margin-top:10px;padding-top:10px;border-top:1px solid var(--borda);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .gar-parcelas select{background:var(--s2);border:1px solid var(--borda);border-radius:10px;padding:7px 10px;font:600 13.5px/1 var(--sans);cursor:pointer}
 
-/* Prós e Contras */
 .pc-list{display:grid;gap:10px;margin-top:10px}
 .pc-item{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:14px;line-height:1.45;align-items:start}
 .pc-item i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font:700 13px/1 var(--sans);margin-top:1px}
 .pc-item.pro i{background:var(--ac-soft);color:var(--ac-tx)}
 .pc-item.con i{background:var(--alerta-soft);color:var(--alerta)}
 
-/* Links rápidos */
 .links-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
 .link-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;background:var(--fundo);border:1px solid var(--borda);border-radius:14px;color:var(--tx);transition:background 150ms ease,border-color 150ms ease}
 .link-card:hover{background:var(--card);border-color:var(--ac)}
@@ -152,52 +206,50 @@ h2.sec-t{font:600 17px/1.25 var(--sans);letter-spacing:-.01em}
 .link-card small{display:block;font-size:12px;color:var(--tx2);margin-top:2px}
 .link-card span{font-size:16px;color:var(--ac);flex:none}
 
-/* ===== CHECKLIST ===== */
 .fase{background:var(--card);border-radius:20px;box-shadow:var(--sombra);margin-bottom:12px;overflow:hidden}
-.fase-h{width:100%;border:0;background:transparent;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;text-align:left}
+.fase-h{width:100%;border:0;background:transparent;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;text-align:left}
 .fase-h .ft{font:600 15px/1.25 var(--sans);color:var(--tx)}
 .fase-h small{display:block;font-size:12.5px;color:var(--tx2);margin-top:3px}
 .fase-h .chev{width:28px;height:28px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:13px;transition:transform 200ms var(--ease);flex:none}
 .fase.aberta .fase-h .chev{transform:rotate(180deg)}
 .fase-c{padding:0 18px 14px;border-top:1px solid var(--borda);display:none}
 .fase.aberta .fase-c{display:block}
-.chk-item{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;padding:13px 0;border-bottom:1px solid var(--borda);cursor:pointer}
+.chk-item{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--borda);cursor:pointer}
 .chk-item:last-child{border-bottom:0;padding-bottom:2px}
 .chk-item input{width:20px;height:20px;accent-color:var(--ac);margin-top:2px;cursor:pointer}
 .chk-item .ct{font:500 14.5px/1.4 var(--sans);color:var(--tx);display:block}
 .chk-item .cd{font-size:13px;color:var(--tx2);margin-top:3px;display:block;line-height:1.4}
-.chk-item.feito .ct{text-decoration:line-through;opacity:.55}
-.chk-item.feito .cd{opacity:.55}
+.chk-item.feito .ct,.chk-item.feito .cd{opacity:.55}
+.chk-item.feito .ct{text-decoration:line-through}
 .chk-extra-link{display:inline-flex;align-items:center;gap:5px;margin-top:7px;font:600 12.5px/1 var(--sans);color:var(--ac-tx);background:var(--ac-soft);padding:6px 11px;border-radius:999px}
 
-.reset-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding:12px 16px;border-radius:16px;background:var(--s2);font-size:13px;color:var(--tx2);flex-wrap:wrap}
-
-/* ===== MODELOS ===== */
 .mod-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
 .mod-tabs::-webkit-scrollbar{display:none}
-.mod-tabs button{flex:none;border:1px solid var(--borda);background:var(--card);border-radius:999px;padding:10px 15px;font:500 13px/1 var(--sans);color:var(--tx2);cursor:pointer;transition:all 150ms ease;min-height:40px}
+.mod-tabs button{flex:none;border:1px solid var(--borda);background:var(--card);border-radius:999px;padding:10px 15px;font:500 13px/1 var(--sans);color:var(--tx2);cursor:pointer;min-height:40px}
 .mod-tabs button.ativo{background:var(--tx);color:var(--fundo);border-color:var(--tx);font-weight:600}
-.mod-campos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .mod-pre{background:var(--fundo);border:1px solid var(--borda);border-radius:16px;padding:16px;font:400 13.5px/1.6 var(--sans);color:var(--tx);white-space:pre-wrap;word-break:break-word;max-height:420px;overflow-y:auto;margin-top:12px}
-.mod-acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.mod-acts .btn{flex:1;min-width:140px}
-
+.mod-acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.mod-acts .btn{flex:1;min-width:135px}
 .wpp-card{background:var(--fundo);border:1px solid var(--borda);border-radius:16px;padding:15px;margin-bottom:12px}
 .wpp-card:last-child{margin-bottom:0}
 .wpp-text{font-size:13.5px;line-height:1.55;color:var(--tx);white-space:pre-wrap;margin-top:8px}
-
 .gov-steps{display:grid;gap:10px;margin-top:12px}
 .gov-step{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;font-size:13.5px;line-height:1.45}
 .gov-step span{width:26px;height:26px;border-radius:50%;background:var(--card);color:var(--tx);display:grid;place-items:center;font:600 12px/1 var(--sans)}
 
+/* Modal leve */
+.modal-bg{position:fixed;inset:0;background:rgba(28,27,24,.45);backdrop-filter:blur(4px);z-index:80;display:none;align-items:flex-end;justify-content:center;padding:12px}
+.modal-bg.aberto{display:flex}
+.modal-box{background:var(--card);border-radius:26px;box-shadow:var(--sombra-m);width:100%;max-width:480px;max-height:88dvh;overflow-y:auto;padding:22px}
+
 /* Toast + Confete */
-#confete{position:fixed;inset:0;pointer-events:none;z-index:60}
-.toast{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom, 0px));transform:translate(-50%,24px);opacity:0;pointer-events:none;background:var(--tx);color:var(--fundo);border-radius:999px;padding:12px 20px;font:500 13.5px/1.2 var(--sans);box-shadow:var(--sombra-m);transition:transform 240ms var(--ease),opacity 240ms var(--ease);z-index:70;max-width:92vw;text-align:center}
+#confete{position:fixed;inset:0;pointer-events:none;z-index:90}
+.toast{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom, 0px));transform:translate(-50%,24px);opacity:0;pointer-events:none;background:var(--tx);color:var(--fundo);border-radius:999px;padding:12px 20px;font:500 13.5px/1.2 var(--sans);box-shadow:var(--sombra-m);transition:transform 240ms var(--ease),opacity 240ms var(--ease);z-index:95;max-width:92vw;text-align:center}
 .toast.vis{transform:translate(-50%,0);opacity:1}
 
-/* ===== DESKTOP (>= 860px) ===== */
+/* ===== DESKTOP ===== */
 @media (min-width:860px){
-  .shell{grid-template-columns:248px minmax(0,1fr);gap:28px;padding:28px 28px 64px;align-items:start}
+  .shell{grid-template-columns:252px minmax(0,1fr);gap:28px;padding:28px 28px 64px;align-items:start}
   .sidebar{display:block;position:sticky;top:28px;background:var(--card);border-radius:24px;box-shadow:var(--sombra);padding:20px}
   .sb-head{padding-bottom:16px;margin-bottom:14px;border-bottom:1px solid var(--borda)}
   .sb-nav{display:grid;gap:6px}
@@ -208,25 +260,24 @@ h2.sec-t{font:600 17px/1.25 var(--sans);letter-spacing:-.01em}
   .sb-foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--borda);font-size:12.5px;color:var(--tx2)}
   .bnav{display:none}
   .main{padding:0}
-  .card{padding:26px}
-  .desk-2col{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+  .card{padding:24px}
   .links-grid{grid-template-columns:1fr 1fr}
+  .modal-bg{align-items:center}
   .toast{bottom:28px}
 }
 @media (max-width:400px){
-  .inputs-3{grid-template-columns:1fr}
-  .mod-campos{grid-template-columns:1fr}
-  .resumo-linha{grid-template-columns:1fr}
-  .hero-num{font-size:34px}
+  .inputs-3,.inputs-2,.resumo-linha{grid-template-columns:1fr}
+  .hero-num{font-size:32px}
+  .cot-add-row{grid-template-columns:1fr 82px auto}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-/* ===== IMPRESSÃO / SALVAR PDF LIMPO ===== */
+/* ===== IMPRESSÃO / PDF ===== */
 #printSheet{display:none}
 @media print{
   @page{margin:18mm}
   body{background:#fff;color:#000}
-  .shell,.bnav,.toast,#confete{display:none!important}
+  .shell,.bnav,.toast,#confete,.modal-bg{display:none!important}
   #printSheet{display:block!important;font:400 11.5pt/1.6 Georgia,"Times New Roman",serif;color:#111;white-space:pre-wrap}
   #printSheet h1{font:600 14pt/1.3 -apple-system,system-ui,sans-serif;margin-bottom:14pt;padding-bottom:8pt;border-bottom:1px solid #ccc}
 }
@@ -237,18 +288,100 @@ h2.sec-t{font:600 17px/1.25 var(--sans);letter-spacing:-.01em}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="printSheet"></div>
 
+<!-- ===== MODAL NOVO / EDITAR IMÓVEL ===== -->
+<div class="modal-bg" id="modalImovel" onclick="if(event.target===this)fecharModalImovel()">
+  <div class="modal-box">
+    <div class="card-h" style="margin-bottom:8px">
+      <div>
+        <span class="rot">Carteira da Viviane</span>
+        <h2 class="sec-t" id="modalImvTitulo" style="margin-top:3px">Novo imóvel</h2>
+      </div>
+      <button class="btn sm sua" type="button" onclick="fecharModalImovel()">Fechar</button>
+    </div>
+    <div class="inp-box">
+      <label for="fImvNome">Apelido do imóvel</label>
+      <input id="fImvNome" type="text" placeholder="Ex.: Casa 2 dos fundos">
+    </div>
+    <div class="inp-box" style="margin-top:8px">
+      <label for="fImvLocal">Bairro / detalhe (opcional)</label>
+      <input id="fImvLocal" type="text" placeholder="Ex.: Vila dos Remédios · 2 quartos">
+    </div>
+    <div class="inputs-2">
+      <div class="inp-box">
+        <label for="fImvTipo">Tipo</label>
+        <select id="fImvTipo">
+          <option value="Apartamento">Apartamento</option>
+          <option value="Casa">Casa</option>
+        </select>
+      </div>
+      <div class="inp-box">
+        <label for="fImvStatus">Situação</label>
+        <select id="fImvStatus">
+          <option value="Em reforma">Em reforma</option>
+          <option value="Vago">Vago</option>
+          <option value="Alugado">Alugado</option>
+        </select>
+      </div>
+    </div>
+    <div class="inputs-3">
+      <div class="inp-box">
+        <label for="fImvAlug">Aluguel (R$)</label>
+        <input id="fImvAlug" class="num" type="number" inputmode="numeric" min="0" value="1500">
+      </div>
+      <div class="inp-box">
+        <label for="fImvCond">Condomínio</label>
+        <input id="fImvCond" class="num" type="number" inputmode="numeric" min="0" value="0">
+      </div>
+      <div class="inp-box">
+        <label for="fImvIptu">IPTU/mês</label>
+        <input id="fImvIptu" class="num" type="number" inputmode="numeric" min="0" value="0">
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+      <button class="btn ac" style="flex:1" type="button" onclick="salvarModalImovel()">Salvar imóvel</button>
+      <button class="btn danger sm" id="btnExcluirImv" type="button" style="display:none" onclick="excluirImovelModal()">Apagar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL NOVA CATEGORIA / CÔMODO ===== -->
+<div class="modal-bg" id="modalCat" onclick="if(event.target===this)fecharModalCat()">
+  <div class="modal-box">
+    <div class="card-h" style="margin-bottom:8px">
+      <div>
+        <span class="rot">Organizar obra</span>
+        <h2 class="sec-t" style="margin-top:3px">Categorias e cômodos</h2>
+      </div>
+      <button class="btn sm sua" type="button" onclick="fecharModalCat()">Fechar</button>
+    </div>
+    <p class="small">Crie qualquer cômodo ou categoria (ex.: Quarto 1, Quarto casal, Quintal, Móveis, Fachada).</p>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <div class="inp-box" style="flex:1">
+        <label for="fNovaCat">Nome da categoria</label>
+        <input id="fNovaCat" type="text" placeholder="Ex.: Quarto casal">
+      </div>
+      <button class="btn ac" type="button" style="align-self:stretch" onclick="adicionarCategoria()">Adicionar</button>
+    </div>
+    <div class="cat-pills" id="listaCatsModal"></div>
+  </div>
+</div>
+
 <div class="shell">
   <!-- ===== SIDEBAR DESKTOP ===== -->
   <aside class="sidebar" aria-label="Navegação principal">
     <div class="sb-head">
-      <span class="rot">Vila dos Remédios · 42 m²</span>
-      <div style="font:500 22px/1.15 var(--serif);margin-top:4px">Plano da Viviane</div>
-      <div class="small" style="margin-top:4px">2 quartos · gestão de locação</div>
+      <span class="rot">Carteira de locação</span>
+      <div style="font:500 22px/1.15 var(--serif);margin-top:4px">Imóveis da Viviane</div>
+      <div class="small" style="margin-top:4px" id="sbSub">Apê Vila dos Remédios</div>
     </div>
     <nav class="sb-nav">
       <button type="button" data-tab="inicio" class="on" onclick="irTab('inicio')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
-        Início + Simulador
+        Início + Carteira
+      </button>
+      <button type="button" data-tab="obra" onclick="irTab('obra')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        Obra & Cotações
       </button>
       <button type="button" data-tab="caminhos" onclick="irTab('caminhos')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 3v18M18 3v18M6 12h12"/></svg>
@@ -264,126 +397,176 @@ h2.sec-t{font:600 17px/1.25 var(--sans);letter-spacing:-.01em}
       </button>
     </nav>
     <div class="sb-foot">
-      Trilha ativa: <strong id="sbTrilha" style="color:var(--tx)">Aluguel Direto</strong><br>
-      Progresso salvo neste aparelho.
+      Salvo neste aparelho · <a href="#" onclick="exportarBackup();return false" style="font-weight:600;text-decoration:underline">fazer cópia</a>
     </div>
   </aside>
 
-  <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+  <!-- ===== CONTEÚDO ===== -->
   <main class="main">
+    <!-- Barra global de imóveis (sempre fácil de trocar) -->
+    <div class="prop-bar" id="propBarGlobal" aria-label="Selecionar imóvel"></div>
 
-    <!-- ================= ABA 1: INÍCIO + SIMULADOR ================= -->
+    <!-- ================= ABA 1: INÍCIO + CARTEIRA ================= -->
     <section class="view ativa" id="view-inicio">
-      <div class="top-mobile">
-        <div>
-          <span class="rot">Vila dos Remédios · 42 m² · 2 quartos</span>
-          <h1 class="page-title">Olá, <b>Viviane</b></h1>
-        </div>
-        <span class="chip ok" id="chipTrilhaTop">Aluguel Direto</span>
-      </div>
-
-      <!-- Progresso + Próximo passo -->
-      <div class="card">
-        <div class="prog-row">
-          <div class="anel" id="anelInicio" style="--p:0">
-            <svg viewBox="0 0 56 56">
-              <circle class="tr" cx="28" cy="28" r="24"/>
-              <circle class="v" cx="28" cy="28" r="24"/>
-            </svg>
-            <b class="num" id="pctInicio">0%</b>
-          </div>
-          <div style="min-width:0;flex:1">
-            <span class="rot">Seu progresso</span>
-            <div style="font:600 16px/1.25 var(--sans);margin-top:3px" id="resumoInicio">0 de 12 passos feitos</div>
-            <div class="small" style="margin-top:2px">Trilha ativa: <strong id="trilhaInicioTxt" style="color:var(--tx)">Aluguel Direto</strong></div>
-          </div>
-        </div>
-        <div class="next-box">
-          <div style="min-width:0;flex:1">
-            <span class="rot">Próximo passo</span>
-            <div style="font:500 14px/1.35 var(--sans);margin-top:3px" id="proxPassoTxt">Tirar fotos bem iluminadas do apê</div>
-          </div>
-          <button class="btn ac sm" type="button" onclick="irTab('checklist')">Abrir checklist →</button>
-        </div>
-      </div>
-
-      <!-- Simulador interativo -->
-      <div class="card">
-        <div class="card-h">
+      <!-- MODO CARTEIRA (TODOS OS IMÓVEIS) -->
+      <div id="inicioTodos">
+        <div class="top-mobile">
           <div>
-            <span class="rot">Simulador · edite qualquer número</span>
-            <h2 class="sec-t" style="margin-top:3px">Quanto sobra no seu bolso</h2>
+            <span class="rot">Visão geral · carteira completa</span>
+            <h1 class="page-title">Olá, <b>Viviane</b></h1>
           </div>
+          <span class="chip ok num" id="chipQtdCarteira">2 imóveis</span>
         </div>
 
-        <div class="seg" role="tablist" aria-label="Escolha o modelo de locação">
-          <button type="button" id="simBtnDir" class="ativo" onclick="setSimModo('dir')">Aluguel Direto</button>
-          <button type="button" id="simBtnQa" onclick="setSimModo('qa')">QuintoAndar</button>
-        </div>
-
-        <div>
-          <span class="rot" id="simLabelHero">Cai na conta (desde o 1º mês)</span>
-          <div class="hero-num num" id="simHero">R$ 2.000<small>/mês</small></div>
-          <div class="small" id="simDetalheHero" style="margin-top:4px">Sem corretagem nem taxa mensal · garantia escolhida abaixo</div>
-        </div>
-
-        <div class="inputs-3">
-          <div class="inp-box">
-            <label for="inAluguel">Aluguel (R$)</label>
-            <input id="inAluguel" class="num" type="number" inputmode="numeric" min="0" step="50" value="2000" oninput="onValorChange()">
-          </div>
-          <div class="inp-box">
-            <label for="inCond">Condomínio (R$)</label>
-            <input id="inCond" class="num" type="number" inputmode="numeric" min="0" step="10" value="450" oninput="onValorChange()">
-          </div>
-          <div class="inp-box">
-            <label for="inIptu">IPTU/mês (R$)</label>
-            <input id="inIptu" class="num" type="number" inputmode="numeric" min="0" step="10" value="60" oninput="onValorChange()">
-          </div>
-        </div>
-
-        <!-- Comparação visual 12 meses -->
-        <div class="barras">
-          <div class="bar">
-            <div class="f ac" id="barDir" style="--p:100%"></div>
-            <div class="t">
-              <div>Aluguel Direto<small>12 meses na conta</small></div>
-              <span class="val-pill num" id="valDir12">R$ 24.000</span>
+        <div class="card esc">
+          <span class="rot">Total investido + cotado (todos os imóveis)</span>
+          <div class="hero-num num" id="cartHeroInv">R$ 0</div>
+          <div class="kpi-2">
+            <div class="kpi-box">
+              <span class="rot">Já entra hoje (alugados)</span>
+              <strong class="num" id="cartAlugadoHoje">R$ 0/mês</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="rot">Potencial total</span>
+              <strong class="num" id="cartPotencialTotal">R$ 3.400/mês</strong>
             </div>
           </div>
-          <div class="bar">
-            <div class="f esc" id="barQa" style="--p:83%"></div>
-            <div class="t">
-              <div>QuintoAndar<small id="subQa12">12 meses líquidos (1º aluguel + 9,3%/mês)</small></div>
-              <span class="val-pill num" id="valQa12">R$ 19.954</span>
+          <div class="kpi-2" style="margin-top:8px">
+            <div class="kpi-box">
+              <span class="rot">Já pago nas obras</span>
+              <strong class="num" id="cartPagoTotal">R$ 0</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="rot">Retorno médio geral</span>
+              <strong class="num" id="cartPaybackGeral">—</strong>
             </div>
           </div>
         </div>
 
-        <div class="resumo-linha">
-          <div class="mini-stat">
-            <span class="rot">Pacote pro inquilino</span>
-            <strong class="num" id="valPacote">R$ 2.510/mês</strong>
+        <div id="listaImoveisCarteira"></div>
+
+        <button class="btn ac full" type="button" style="margin-bottom:14px" onclick="abrirModalImovel()">+ Cadastrar outro imóvel / casa</button>
+      </div>
+
+      <!-- MODO IMÓVEL INDIVIDUAL -->
+      <div id="inicioIndividual" style="display:none">
+        <div class="top-mobile">
+          <div>
+            <span class="rot" id="indSubTop">Vila dos Remédios · 42 m²</span>
+            <h1 class="page-title" id="indTituloTop">Apê Vila dos Remédios</h1>
           </div>
-          <div class="mini-stat">
-            <span class="rot">Renda mínima (3×)</span>
-            <strong class="num" id="valRendaMin">R$ 7.530/mês</strong>
+          <button class="btn sm sua" type="button" onclick="abrirModalImovel(state.activeImovelId)">Editar</button>
+        </div>
+
+        <!-- Card resumo Obra + Progresso -->
+        <div class="card">
+          <div class="prog-row">
+            <div class="anel" id="anelInicio" style="--p:0">
+              <svg viewBox="0 0 56 56">
+                <circle class="tr" cx="28" cy="28" r="24"/>
+                <circle class="v" cx="28" cy="28" r="24"/>
+              </svg>
+              <b class="num" id="pctInicio">0%</b>
+            </div>
+            <div style="min-width:0;flex:1">
+              <span class="rot">Andamento · <span id="indStatusChip">Em reforma</span></span>
+              <div style="font:600 15.5px/1.25 var(--sans);margin-top:3px" id="resumoInicio">0 de 12 passos da locação</div>
+              <div class="small" style="margin-top:2px" id="resumoObraInicio">Obra: R$ 0 · 0 itens instalados</div>
+            </div>
           </div>
+          <div class="next-box">
+            <button class="btn ac sm" type="button" onclick="irTab('obra')">Abrir obra & cotações →</button>
+            <button class="btn sua sm" type="button" onclick="irTab('checklist')">Ver checklist</button>
+          </div>
+        </div>
+
+        <!-- Simulador de aluguel -->
+        <div class="card">
+          <div class="card-h">
+            <div>
+              <span class="rot">Simulador · edite qualquer número</span>
+              <h2 class="sec-t" style="margin-top:3px">Quanto sobra no seu bolso</h2>
+            </div>
+          </div>
+
+          <div class="seg" role="tablist">
+            <button type="button" id="simBtnDir" class="ativo" onclick="setSimModo('dir')">Aluguel Direto</button>
+            <button type="button" id="simBtnQa" onclick="setSimModo('qa')">QuintoAndar</button>
+          </div>
+
+          <div>
+            <span class="rot" id="simLabelHero">Cai na conta (desde o 1º mês)</span>
+            <div class="hero-num num" id="simHero">R$ 2.000<small>/mês</small></div>
+            <div class="small" id="simDetalheHero" style="margin-top:4px"></div>
+          </div>
+
+          <div class="inputs-3">
+            <div class="inp-box">
+              <label for="inAluguel">Aluguel (R$)</label>
+              <input id="inAluguel" class="num" type="number" inputmode="numeric" min="0" step="50" oninput="onValorImovelChange()">
+            </div>
+            <div class="inp-box">
+              <label for="inCond">Condomínio</label>
+              <input id="inCond" class="num" type="number" inputmode="numeric" min="0" step="10" oninput="onValorImovelChange()">
+            </div>
+            <div class="inp-box">
+              <label for="inIptu">IPTU/mês</label>
+              <input id="inIptu" class="num" type="number" inputmode="numeric" min="0" step="10" oninput="onValorImovelChange()">
+            </div>
+          </div>
+
+          <div class="barras">
+            <div class="bar">
+              <div class="f ac" id="barDir" style="--p:100%"></div>
+              <div class="t">
+                <div>Aluguel Direto<small>12 meses na conta</small></div>
+                <span class="val-pill num" id="valDir12">R$ 24.000</span>
+              </div>
+            </div>
+            <div class="bar">
+              <div class="f esc" id="barQa" style="--p:83%"></div>
+              <div class="t">
+                <div>QuintoAndar<small id="subQa12">12 meses líquidos (1º aluguel + 9,3%/mês)</small></div>
+                <span class="val-pill num" id="valQa12">R$ 19.954</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="resumo-linha">
+            <div class="mini-stat">
+              <span class="rot">Pacote pro inquilino</span>
+              <strong class="num" id="valPacote">R$ 2.510/mês</strong>
+            </div>
+            <div class="mini-stat">
+              <span class="rot">Renda mínima (3×)</span>
+              <strong class="num" id="valRendaMin">R$ 7.530/mês</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 opções de garantia -->
+        <div class="card">
+          <div class="card-h">
+            <div>
+              <span class="rot">Aluguel Direto · escolha do inquilino</span>
+              <h2 class="sec-t" style="margin-top:3px">3 opções de garantia</h2>
+            </div>
+            <span class="chip ok">Já vai pro contrato</span>
+          </div>
+          <div class="gar-grid" id="garGridInicio"></div>
         </div>
       </div>
 
-      <!-- Simulador de garantia pro inquilino -->
-      <div class="card">
-        <div class="card-h">
-          <div>
-            <span class="rot">Aluguel Direto · escolha do inquilino</span>
-            <h2 class="sec-t" style="margin-top:3px">3 opções de garantia</h2>
-          </div>
-          <span class="chip ok">Já vai pro contrato</span>
+      <!-- Cópia de segurança (Backup) -->
+      <div class="card s2">
+        <span class="rot">Cópia de segurança · dados salvos neste celular</span>
+        <h2 class="sec-t" style="margin-top:4px">Guardar ou transferir seus dados</h2>
+        <p class="small" style="margin-top:4px">Exporte uma cópia de todos os imóveis, preços e marcações para mandar no WhatsApp ou restaurar em outro celular.</p>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn ac sm" type="button" onclick="exportarBackup()">Salvar cópia (.json)</button>
+          <button class="btn sua sm" type="button" style="background:var(--card)" onclick="document.getElementById('inRestoreFile').click()">Restaurar cópia</button>
+          <input id="inRestoreFile" type="file" accept=".json,application/json" style="display:none" onchange="restaurarBackup(this)">
         </div>
-        <p class="small">Toque na opção que o inquilino escolher para ver o valor exato e já atualizar o contrato e a mensagem de WhatsApp.</p>
-
-        <div class="gar-grid" id="garGridInicio"></div>
       </div>
 
       <!-- Instalar como aplicativo (Android + iPhone) -->
@@ -393,194 +576,254 @@ h2.sec-t{font:600 17px/1.25 var(--sans);letter-spacing:-.01em}
             <span class="rot">Na tela inicial do celular</span>
             <h2 class="sec-t" style="margin-top:3px">Instalar como aplicativo</h2>
           </div>
-          <button class="btn sm sua" type="button" style="background:var(--card)" onclick="fecharPwaCard()" aria-label="Fechar aviso">Agora não</button>
+          <button class="btn sm sua" type="button" style="background:var(--card)" onclick="fecharPwaCard()">Agora não</button>
         </div>
-        <p class="small" id="pwaDesc">Fica com ícone próprio na tela inicial, abre em tela cheia e funciona mesmo sem internet.</p>
+        <p class="small">Fica com ícone próprio na tela inicial, abre em tela cheia e funciona mesmo sem internet na loja.</p>
         <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
           <button class="btn ac sm" type="button" id="btnInstallPwa" style="display:none" onclick="instalarPwa()">Instalar app no celular</button>
-          <button class="btn sua sm" type="button" id="btnHelpPwa" style="background:var(--card)" onclick="toggleAjudaPwa()">Ver como instalar (Android / iPhone)</button>
+          <button class="btn sua sm" type="button" style="background:var(--card)" onclick="toggleAjudaPwa()">Como instalar (Android / iPhone)</button>
         </div>
         <div id="pwaAjuda" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--borda);font-size:13px;line-height:1.5;color:var(--tx)">
           <strong>No Android (Chrome):</strong> toque nos 3 pontinhos <strong>⋮</strong> no canto superior direito e escolha <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>.<br>
-          <strong>No iPhone (Safari):</strong> toque no ícone de compartilhar (quadrado com seta pra cima) e depois em <strong>"Adicionar à Tela de Início"</strong>.
+          <strong>No iPhone (Safari):</strong> toque em Compartilhar e depois em <strong>"Adicionar à Tela de Início"</strong>.
         </div>
       </div>
     </section>
 
-    <!-- ================= ABA 2: CAMINHOS E GARANTIAS ================= -->
-    <section class="view" id="view-caminhos">
+    <!-- ================= ABA 2: OBRA & COTAÇÕES ================= -->
+    <section class="view" id="view-obra">
       <div class="top-mobile">
         <div>
-          <span class="rot">Decisão principal</span>
-          <h1 class="page-title">Compare os <b>2 caminhos</b></h1>
-          <p class="page-sub">Os números atualizam automaticamente conforme o aluguel do simulador.</p>
+          <span class="rot">Obra, compras e cotações</span>
+          <h1 class="page-title" id="obraTituloImovel">Apê Vila dos Remédios</h1>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="btn sua sm" type="button" onclick="abrirModalCat()">+ Categoria</button>
+          <button class="btn ac sm" type="button" onclick="toggleFormNovoItem()">+ Item</button>
         </div>
       </div>
 
-      <div class="seg" role="tablist" aria-label="Caminhos de locação">
+      <!-- Dashboard automático da obra -->
+      <div class="card esc">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+          <div>
+            <span class="rot">Total da obra (cotado + pago)</span>
+            <div class="hero-num num" id="obraTotalGeral">R$ 0</div>
+          </div>
+          <span class="chip num" style="background:rgba(31,94,75,.38);color:#fff" id="obraItensFeitos">0/11 prontos</span>
+        </div>
+
+        <div class="kpi-2">
+          <div class="kpi-box">
+            <span class="rot">Se paga em (Direto)</span>
+            <strong class="num" id="obraPaybackDir">—</strong>
+          </div>
+          <div class="kpi-box">
+            <span class="rot">Se paga em (QuintoAndar)</span>
+            <strong class="num" id="obraPaybackQa">—</strong>
+          </div>
+        </div>
+
+        <div class="bar" style="background:rgba(248,247,244,.14);height:40px;margin-top:12px">
+          <div class="f ac" id="obraBarPago" style="--p:0%"></div>
+          <div class="t" style="font-size:12px">
+            <span id="obraPagoTxt">Já pago: R$ 0</span>
+            <span class="val-pill num" id="obraFaltaTxt">Falta: R$ 0</span>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(248,247,244,.14);flex-wrap:wrap">
+          <label for="inMesesObra" class="small" style="display:flex;align-items:center;gap:8px">
+            Meses vazio em reforma:
+            <input id="inMesesObra" class="num" type="number" inputmode="numeric" min="0" max="24" value="0" oninput="onMesesObraChange()" style="width:54px;background:rgba(248,247,244,.14);border:1px solid rgba(248,247,244,.2);border-radius:8px;padding:4px 8px;color:#fff;font-weight:700;text-align:center">
+          </label>
+          <span class="small num" id="obraCustoVazioTxt">Sem custo extra</span>
+        </div>
+      </div>
+
+      <!-- Formulário inline "+ Novo Item" -->
+      <div class="card" id="formNovoItem" style="display:none;border:1.5px solid var(--ac)">
+        <div class="card-h" style="margin-bottom:8px">
+          <h2 class="sec-t">Adicionar item na obra</h2>
+          <button class="btn sm sua" type="button" onclick="toggleFormNovoItem(false)">Cancelar</button>
+        </div>
+        <div class="inp-box">
+          <label for="niNome">O que precisa fazer ou comprar</label>
+          <input id="niNome" type="text" placeholder="Ex.: Guarda-roupa, pintura, cortina...">
+        </div>
+        <div class="inputs-2">
+          <div class="inp-box">
+            <label for="niCat">Categoria / Cômodo</label>
+            <select id="niCat" onchange="onNiCatChange(this.value)"></select>
+          </div>
+          <div class="inp-box">
+            <label for="niPreco">Preço (R$)</label>
+            <input id="niPreco" class="num" type="number" inputmode="numeric" min="0" placeholder="0">
+          </div>
+        </div>
+        <div class="inp-box" id="boxNiNovaCat" style="display:none;margin-top:8px">
+          <label for="niNovaCat">Nome da nova categoria</label>
+          <input id="niNovaCat" type="text" placeholder="Ex.: Quarto casal, Quintal...">
+        </div>
+        <div class="inputs-2">
+          <div class="inp-box">
+            <label for="niLoja">Loja / fornecedor (opcional)</label>
+            <input id="niLoja" type="text" placeholder="Ex.: Leroy Merlin">
+          </div>
+          <div class="inp-box">
+            <label for="niSt">Status inicial</label>
+            <select id="niSt">
+              <option value="cotando">Cotando</option>
+              <option value="comprado">Comprado</option>
+              <option value="instalado">Instalado</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn ac full" style="margin-top:12px" type="button" onclick="salvarNovoItem()">Adicionar item e calcular</button>
+      </div>
+
+      <!-- Filtros e Ação WhatsApp -->
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+        <div class="prop-bar" id="obraFiltros" style="margin-bottom:0;padding-bottom:0;flex:1">
+          <button type="button" class="ativo" data-f="todos" onclick="setFiltroObra('todos')">Todos</button>
+          <button type="button" data-f="cotando" onclick="setFiltroObra('cotando')">Cotando</button>
+          <button type="button" data-f="comprado" onclick="setFiltroObra('comprado')">Comprado</button>
+          <button type="button" data-f="instalado" onclick="setFiltroObra('instalado')">Instalado</button>
+        </div>
+        <button class="btn wpp sm" type="button" onclick="enviarObraWhats()">Lista no WhatsApp ↗</button>
+      </div>
+
+      <div id="obraLista"></div>
+    </section>
+
+    <!-- ================= ABA 3: CAMINHOS E GARANTIAS ================= -->
+    <section class="view" id="view-caminhos">
+      <div class="top-mobile">
+        <div>
+          <span class="rot" id="camImvSub">Apê Vila dos Remédios</span>
+          <h1 class="page-title">Compare os <b>2 caminhos</b></h1>
+        </div>
+      </div>
+
+      <div class="seg" role="tablist">
         <button type="button" id="camBtnDir" class="ativo" onclick="setCaminhoView('dir')">Aluguel Direto</button>
         <button type="button" id="camBtnQa" onclick="setCaminhoView('qa')">QuintoAndar</button>
       </div>
 
-      <!-- Bloco Aluguel Direto -->
       <div id="camDir">
         <div class="card esc">
           <span class="rot">Diferença no 1º ano</span>
           <div class="hero-num num" id="camEcoAno">+R$ 4.046 <small>a mais</small></div>
-          <p class="muted" style="margin-top:8px">Você recebe 100% do aluguel desde o 1º mês. Com a blindagem certa (garantia + seguro incêndio + controle do condomínio), a proteção fica bem próxima da plataforma.</p>
+          <p class="muted" style="margin-top:8px">Você recebe 100% do aluguel desde o 1º mês. Com a blindagem certa (garantia + seguro incêndio + controle mensal), a proteção fica bem próxima da plataforma.</p>
         </div>
 
         <div class="card">
           <span class="rot">Garantias que o inquilino pode escolher</span>
           <h2 class="sec-t" style="margin-top:4px">A lei permite escolher 1 garantia por contrato</h2>
           <div class="gar-grid" id="garGridCaminhos"></div>
-          <p class="small" style="margin-top:12px"><strong>Atenção sobre a CredPago / Loft:</strong> eles só aceitam contratos via imobiliária parceira. Para aluguel direto, use <strong>Porto Seguro ou Tokio Marine</strong> com corretor de seguros independente (sem custo pra você) ou <strong>caução</strong>.</p>
+          <p class="small" style="margin-top:12px"><strong>Sobre a CredPago / Loft:</strong> só operam com imobiliária parceira. No aluguel direto, use <strong>Porto Seguro ou Tokio Marine</strong> via corretor independente (custo R$ 0 pra você) ou <strong>caução</strong>.</p>
         </div>
 
         <div class="card">
-          <span class="rot">Proteção estrutural obrigatória em prédio</span>
+          <span class="rot">Proteção estrutural</span>
           <h2 class="sec-t" style="margin-top:4px">Seguro Residencial / Incêndio + Terceiros</h2>
-          <p class="muted" style="margin-top:6px">Cobre incêndio, raio e explosão na estrutura dos 42 m² e <strong>danos a vizinhos ou áreas comuns</strong> (como vazamento que estrague o teto do apê de baixo), além de assistência 24h (encanador, eletricista e chaveiro).</p>
+          <p class="muted" style="margin-top:6px">Cobre incêndio, raio e explosão na estrutura e <strong>danos a vizinhos</strong> (como vazamento pro apê de baixo), além de assistência 24h (encanador, eletricista e chaveiro).</p>
           <div class="resumo-linha">
-            <div class="mini-stat">
-              <span class="rot">Plano básico (SP · 42 m²)</span>
-              <strong class="num">R$ 15 a R$ 35/mês</strong>
-            </div>
-            <div class="mini-stat">
-              <span class="rot">Completo + terceiros alto</span>
-              <strong class="num">R$ 40 a R$ 70/mês</strong>
-            </div>
+            <div class="mini-stat"><span class="rot">Plano básico (SP)</span><strong class="num">R$ 15 a R$ 35/mês</strong></div>
+            <div class="mini-stat"><span class="rot">Completo + terceiros</span><strong class="num">R$ 40 a R$ 70/mês</strong></div>
           </div>
-          <p class="small" style="margin-top:10px"><strong>Como fazer:</strong> contrate no seu CPF (para ter certeza de que não cancela) e deixe no contrato o reembolso pelo inquilino — custo final R$ 0 pra você, ou você absorve o valor pra simplificar.</p>
+          <p class="small" style="margin-top:10px">Contrate no seu CPF e inclua o reembolso pelo inquilino no contrato (custo final R$ 0 pra você).</p>
         </div>
 
-        <div class="card">
-          <button class="btn ac full" type="button" onclick="ativarTrilha('dir')">Usar trilha Aluguel Direto na Checklist →</button>
-        </div>
+        <button class="btn ac full" style="margin-bottom:14px" type="button" onclick="ativarTrilha('dir')">Usar trilha Aluguel Direto na Checklist →</button>
       </div>
 
-      <!-- Bloco QuintoAndar -->
       <div id="camQa" style="display:none">
         <div class="card esc">
           <span class="rot">Custo real em 12 meses</span>
           <div class="hero-num num" id="camQaPct">16,9% <small>no 1º ano</small></div>
-          <p class="muted" style="margin-top:8px" id="camQaResumo">1º aluguel inteiro de corretagem (R$ 2.000) + 9,3%/mês de administração (R$ 186/mês). Em contrato cheio de 30 meses, dilui pra cerca de 12,3%.</p>
+          <p class="muted" style="margin-top:8px" id="camQaResumo"></p>
         </div>
-
         <div class="card">
           <span class="rot">Na balança</span>
           <div class="pc-list">
-            <div class="pc-item pro"><i>+</i><span><strong>Aluga mais rápido:</strong> sem fiador nem caução pro inquilino, atrai muito mais interessados em SP. Um mês vazio custa mais que o ano de diferença.</span></div>
-            <div class="pc-item pro"><i>+</i><span><strong>Aluguel garantido todo dia 12:</strong> cai na conta mesmo se o inquilino atrasar ou parar de pagar.</span></div>
-            <div class="pc-item pro"><i>+</i><span><strong>Zero operação pra você:</strong> fotos profissionais, visitas, boletos, cobrança e cobertura de até R$ 50 mil para danos na saída.</span></div>
-            <div class="pc-item con"><i>−</i><span><strong>Vistoria de saída burocrática:</strong> revise a vistoria de entrada foto por foto antes de aprovar, pois é ela que garante reparos depois.</span></div>
-            <div class="pc-item con"><i>−</i><span><strong>Atendimento 100% digital:</strong> tudo por chamado no app, sem corretor fixo no telefone.</span></div>
-          </div>
-          <div class="mini-stat" style="margin-top:14px">
-            <span class="rot">Dica prática</span>
-            <div class="small" style="color:var(--tx);margin-top:4px">Se o prédio comportar, teste anunciar por <strong>R$ 2.150 a R$ 2.200</strong> — assim sobram perto de R$ 2.000 líquidos depois dos 9,3%.</div>
+            <div class="pc-item pro"><i>+</i><span><strong>Aluga mais rápido:</strong> sem fiador nem caução pro inquilino, atrai mais interessados em SP.</span></div>
+            <div class="pc-item pro"><i>+</i><span><strong>Aluguel garantido todo dia 12:</strong> cai na conta mesmo se o inquilino atrasar.</span></div>
+            <div class="pc-item pro"><i>+</i><span><strong>Zero operação:</strong> fotos profissionais, visitas, boletos e proteção de até R$ 50 mil na saída.</span></div>
+            <div class="pc-item con"><i>−</i><span><strong>Vistoria de saída burocrática:</strong> revise a vistoria de entrada foto por foto antes de aprovar.</span></div>
+            <div class="pc-item con"><i>−</i><span><strong>Atendimento 100% digital:</strong> tudo por chamado no app.</span></div>
           </div>
           <button class="btn ac full" style="margin-top:14px" type="button" onclick="ativarTrilha('qa')">Usar trilha QuintoAndar na Checklist →</button>
         </div>
       </div>
 
-      <!-- Links úteis em 1 toque -->
       <div class="card">
         <span class="rot">Atalhos úteis · abrem em nova aba</span>
         <div class="links-grid">
-          <a class="link-card" href="https://esaj.tjsp.jus.br/cpopg/open.do" target="_blank" rel="noopener noreferrer">
-            <div><strong>Consulta de processos TJSP</strong><small>Grátis · busque pelo CPF/nome antes de fechar</small></div>
-            <span>↗</span>
-          </a>
-          <a class="link-card" href="https://assinador.iti.br/" target="_blank" rel="noopener noreferrer">
-            <div><strong>Assinador oficial Gov.br</strong><small>Assine o PDF do contrato sem cartório</small></div>
-            <span>↗</span>
-          </a>
-          <a class="link-card" href="https://www.portoseguro.com.br/seguro-aluguel" target="_blank" rel="noopener noreferrer">
-            <div><strong>Porto Seguro Aluguel</strong><small>Seguro-fiança (contratação via corretor)</small></div>
-            <span>↗</span>
-          </a>
-          <a class="link-card" href="https://www.tokiomarine.com.br/seguros-para-voce/seguro-aluguel/" target="_blank" rel="noopener noreferrer">
-            <div><strong>Tokio Marine Aluguel</strong><small>Seguro-fiança (contratação via corretor)</small></div>
-            <span>↗</span>
-          </a>
-          <a class="link-card" href="https://www.quintoandar.com.br/anunciar-imovel" target="_blank" rel="noopener noreferrer">
-            <div><strong>Anunciar no QuintoAndar</strong><small>Cadastro e fotos profissionais gratuitos</small></div>
-            <span>↗</span>
-          </a>
+          <a class="link-card" href="https://esaj.tjsp.jus.br/cpopg/open.do" target="_blank" rel="noopener noreferrer"><div><strong>Consulta de processos TJSP</strong><small>Grátis · consulte CPF antes de fechar</small></div><span>↗</span></a>
+          <a class="link-card" href="https://assinador.iti.br/" target="_blank" rel="noopener noreferrer"><div><strong>Assinador oficial Gov.br</strong><small>Assine o PDF do contrato sem cartório</small></div><span>↗</span></a>
+          <a class="link-card" href="https://www.portoseguro.com.br/seguro-aluguel" target="_blank" rel="noopener noreferrer"><div><strong>Porto Seguro Aluguel</strong><small>Seguro-fiança via corretor</small></div><span>↗</span></a>
+          <a class="link-card" href="https://www.tokiomarine.com.br/seguros-para-voce/seguro-aluguel/" target="_blank" rel="noopener noreferrer"><div><strong>Tokio Marine Aluguel</strong><small>Seguro-fiança via corretor</small></div><span>↗</span></a>
+          <a class="link-card" href="https://www.quintoandar.com.br/anunciar-imovel" target="_blank" rel="noopener noreferrer"><div><strong>Anunciar no QuintoAndar</strong><small>Cadastro e fotos gratuitos</small></div><span>↗</span></a>
         </div>
       </div>
     </section>
 
-    <!-- ================= ABA 3: CHECKLIST ================= -->
+    <!-- ================= ABA 4: CHECKLIST ================= -->
     <section class="view" id="view-checklist">
       <div class="top-mobile">
         <div>
-          <span class="rot">Plano de ação marcável</span>
-          <h1 class="page-title">Checklist do <b>apê</b></h1>
-          <p class="page-sub">Tudo o que você marcar fica salvo automaticamente neste aparelho.</p>
+          <span class="rot" id="chkImvSub">Apê Vila dos Remédios</span>
+          <h1 class="page-title">Checklist de <b>locação</b></h1>
         </div>
         <span class="chip ok num" id="chkBadge">0/12</span>
       </div>
 
-      <div class="seg" role="tablist" aria-label="Trilha da checklist">
-        <button type="button" id="chkTabDir" class="ativo" onclick="setTrilha('dir')">Aluguel Direto (6 fases)</button>
-        <button type="button" id="chkTabQa" onclick="setTrilha('qa')">QuintoAndar (4 fases)</button>
+      <div class="seg" role="tablist">
+        <button type="button" id="chkTabDir" class="ativo" onclick="setTrilha('dir')">Aluguel Direto</button>
+        <button type="button" id="chkTabQa" onclick="setTrilha('qa')">QuintoAndar</button>
       </div>
 
-      <div class="bar claro" style="height:40px;border-radius:999px;margin-bottom:16px">
+      <div class="bar claro" style="height:40px;border-radius:999px;margin-bottom:14px">
         <div class="f ac" id="chkBar" style="--p:0%;border-radius:999px"></div>
         <div class="t" style="font-size:12.5px">
-          <span id="chkStatusTxt" style="background:rgba(255,255,255,.9);padding:4px 10px;border-radius:999px;font-weight:600">0% concluído</span>
-          <span id="chkResta" style="background:rgba(255,255,255,.9);padding:4px 10px;border-radius:999px;font-size:12px">Faltam 12</span>
+          <span id="chkStatusTxt" style="background:rgba(255,255,255,.92);padding:4px 10px;border-radius:999px;font-weight:600">0% concluído</span>
+          <span id="chkResta" style="background:rgba(255,255,255,.92);padding:4px 10px;border-radius:999px;font-size:12px">Faltam 12</span>
         </div>
       </div>
 
       <div id="chkLista"></div>
 
-      <div class="reset-row" id="resetRow">
-        <span>Quer começar a lista do zero?</span>
-        <button class="btn sm sua" type="button" id="btnResetChk" onclick="pedirResetChk()">Limpar marcações</button>
+      <div class="card s2" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;flex-wrap:wrap">
+        <span class="small">Zerar marcações deste imóvel?</span>
+        <button class="btn sm sua" type="button" style="background:var(--card)" id="btnResetChk" onclick="pedirResetChk()">Limpar marcações</button>
       </div>
     </section>
 
-    <!-- ================= ABA 4: MODELOS PRONTOS ================= -->
+    <!-- ================= ABA 5: MODELOS PRONTOS ================= -->
     <section class="view" id="view-modelos">
       <div class="top-mobile">
         <div>
-          <span class="rot">Documentos e mensagens</span>
+          <span class="rot" id="modImvSub">Apê Vila dos Remédios</span>
           <h1 class="page-title">Modelos <b>prontos</b></h1>
-          <p class="page-sub">Preencha uma vez e copie em 1 toque ou salve o PDF limpo para assinar no Gov.br.</p>
+          <p class="page-sub">Adaptados automaticamente para o imóvel selecionado (Apartamento ou Casa).</p>
         </div>
       </div>
 
-      <div class="mod-tabs" role="tablist" aria-label="Tipo de modelo">
+      <div class="mod-tabs" role="tablist">
         <button type="button" class="ativo" data-mod="contrato" onclick="setModelo('contrato')">Contrato</button>
         <button type="button" data-mod="vistoria" onclick="setModelo('vistoria')">Vistoria</button>
         <button type="button" data-mod="chaves" onclick="setModelo('chaves')">Termo de chaves</button>
         <button type="button" data-mod="whats" onclick="setModelo('whats')">WhatsApp</button>
       </div>
 
-      <!-- Preenchimento rápido compartilhado -->
       <div class="card">
-        <span class="rot">Preenchimento rápido (atualiza todos os modelos)</span>
-        <div class="mod-campos">
-          <div class="inp-box">
-            <label for="mInq">Nome do inquilino</label>
-            <input id="mInq" type="text" placeholder="Ex.: João da Silva" oninput="onModeloFieldChange()">
-          </div>
-          <div class="inp-box">
-            <label for="mCpf">CPF do inquilino</label>
-            <input id="mCpf" type="text" inputmode="numeric" placeholder="000.000.000-00" oninput="onModeloFieldChange()">
-          </div>
-          <div class="inp-box">
-            <label for="mInicio">Início do contrato</label>
-            <input id="mInicio" type="text" placeholder="Ex.: 01/01/2027" oninput="onModeloFieldChange()">
-          </div>
-          <div class="inp-box">
-            <label for="mVenc">Dia do vencimento</label>
-            <input id="mVenc" type="number" inputmode="numeric" min="1" max="28" value="5" oninput="onModeloFieldChange()">
-          </div>
+        <span class="rot">Preenchimento rápido (este imóvel)</span>
+        <div class="inputs-2">
+          <div class="inp-box"><label for="mInq">Nome do inquilino</label><input id="mInq" type="text" placeholder="Ex.: João da Silva" oninput="onModeloFieldChange()"></div>
+          <div class="inp-box"><label for="mCpf">CPF do inquilino</label><input id="mCpf" type="text" inputmode="numeric" placeholder="000.000.000-00" oninput="onModeloFieldChange()"></div>
+          <div class="inp-box"><label for="mInicio">Início do contrato</label><input id="mInicio" type="text" placeholder="Ex.: 01/01/2027" oninput="onModeloFieldChange()"></div>
+          <div class="inp-box"><label for="mVenc">Dia do vencimento</label><input id="mVenc" type="number" inputmode="numeric" min="1" max="28" value="5" oninput="onModeloFieldChange()"></div>
         </div>
         <div class="inp-box" style="margin-top:8px">
           <label for="mGarantia">Garantia escolhida pelo inquilino</label>
@@ -592,10 +835,9 @@ h2.sec-t{font:600 17px/1.25 var(--sans);letter-spacing:-.01em}
         </div>
       </div>
 
-      <!-- Visualizador de documentos (Contrato / Vistoria / Chaves) -->
       <div class="card" id="boxDoc">
         <div class="card-h">
-          <h2 class="sec-t" id="docTitulo">Contrato de Locação — Apartamento</h2>
+          <h2 class="sec-t" id="docTitulo">Contrato de Locação</h2>
           <span class="chip ok" id="docGarBadge">Seguro-fiança</span>
         </div>
         <div class="mod-pre" id="modPreview"></div>
@@ -605,33 +847,34 @@ h2.sec-t{font:600 17px/1.25 var(--sans);letter-spacing:-.01em}
         </div>
       </div>
 
-      <!-- Visualizador WhatsApp -->
       <div class="card" id="boxWhats" style="display:none">
         <span class="rot">Mensagens prontas · toque para copiar ou enviar</span>
         <div id="wppLista" style="margin-top:12px"></div>
       </div>
 
-      <!-- Colinha Gov.br -->
       <div class="card s2">
         <span class="rot">Assinatura digital pelo Gov.br em 4 passos</span>
         <h2 class="sec-t" style="margin-top:4px">Sem cartório e com validade jurídica plena</h2>
         <div class="gov-steps">
-          <div class="gov-step"><span>1</span><div>Toque em <strong>Salvar PDF limpo</strong> no contrato (ou no termo de chaves) e salve o arquivo no celular.</div></div>
-          <div class="gov-step"><span>2</span><div>Abra <a href="https://assinador.iti.br/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:600">assinador.iti.br</a> com sua conta Gov.br nível <strong>Prata ou Ouro</strong>.</div></div>
-          <div class="gov-step"><span>3</span><div>Escolha o PDF salvo, posicione a assinatura no rodapé e confirme com o código que chega no app Gov.br.</div></div>
-          <div class="gov-step"><span>4</span><div>Baixe o PDF já assinado por você e envie pelo WhatsApp para o inquilino assinar o mesmo arquivo por cima.</div></div>
+          <div class="gov-step"><span>1</span><div>Toque em <strong>Salvar PDF limpo</strong> no contrato ou termo de chaves e salve o arquivo no celular.</div></div>
+          <div class="gov-step"><span>2</span><div>Abra <a href="https://assinador.iti.br/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:600">assinador.iti.br</a> com conta Gov.br <strong>Prata ou Ouro</strong>.</div></div>
+          <div class="gov-step"><span>3</span><div>Escolha o PDF, posicione a assinatura e confirme com o código do app Gov.br.</div></div>
+          <div class="gov-step"><span>4</span><div>Envie o PDF assinado pelo WhatsApp para o inquilino assinar o mesmo arquivo por cima.</div></div>
         </div>
       </div>
     </section>
-
   </main>
 </div>
 
-<!-- ===== BOTTOM NAV MOBILE ===== -->
+<!-- ===== BOTTOM NAV MOBILE (5 ABAS) ===== -->
 <nav class="bnav" aria-label="Navegação inferior">
   <button type="button" data-tab="inicio" class="on" onclick="irTab('inicio')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
     Início
+  </button>
+  <button type="button" data-tab="obra" onclick="irTab('obra')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+    Obra
   </button>
   <button type="button" data-tab="caminhos" onclick="irTab('caminhos')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 3v18M18 3v18M6 12h12"/></svg>
@@ -648,54 +891,123 @@ h2.sec-t{font:600 17px/1.25 var(--sans);letter-spacing:-.01em}
 </nav>
 
 <script>
-const STORAGE_KEY = "viviane_aluguel_vila_remedios_v1";
+const STORAGE_V2 = "viviane_carteira_imoveis_v2";
+const STORAGE_V1 = "viviane_aluguel_vila_remedios_v1";
 
-const DEFAULT_STATE = {
-  tab: "inicio",
-  simModo: "dir",
-  caminhoView: "dir",
-  trilha: "dir",
-  aluguel: 2000,
-  cond: 450,
-  iptu: 60,
-  garantia: "fianca", // fianca | caucao_vista | caucao_12x
-  parcelas: 12,
-  modelo: "contrato",
-  campos: { inq: "", cpf: "", inicio: "", venc: "5" },
-  done: {}
-};
+const DEFAULT_CATS = ["Cozinha", "Iluminação", "Banheiro", "Piso / Geral", "Quarto 1", "Quarto 2", "Sala", "Área de serviço", "Pintura / Reparos"];
+
+function criarApeInicial(v1) {
+  return {
+    id: "ape-vila-remedios",
+    nome: "Apê Vila dos Remédios",
+    local: "Vila dos Remédios · 42 m² · 2 quartos",
+    tipo: "Apartamento",
+    status: "Em reforma",
+    aluguel: v1 ? (Number(v1.aluguel) || 2000) : 2000,
+    cond: v1 ? (Number(v1.cond) || 450) : 450,
+    iptu: v1 ? (Number(v1.iptu) || 60) : 60,
+    mesesObra: 0,
+    simModo: v1 ? (v1.simModo || "dir") : "dir",
+    trilha: v1 ? (v1.trilha || "dir") : "dir",
+    garantia: v1 ? (v1.garantia || "fianca") : "fianca",
+    parcelas: v1 ? (Number(v1.parcelas) || 12) : 12,
+    campos: v1 && v1.campos ? { ...v1.campos } : { inq: "", cpf: "", inicio: "", venc: "5" },
+    done: v1 && v1.done ? { ...v1.done } : {},
+    categorias: [...DEFAULT_CATS],
+    itens: [
+      { id: "ap1", cat: "Cozinha", nome: "Gabinete da pia", loja: "", preco: 0, st: "cotando", cots: [] },
+      { id: "ap2", cat: "Cozinha", nome: "Armário aéreo 1,20 m (3 portas)", loja: "", preco: 0, st: "cotando", cots: [] },
+      { id: "ap3", cat: "Cozinha", nome: "Depurador de ar", loja: "", preco: 0, st: "cotando", cots: [] },
+      { id: "ap4", cat: "Cozinha", nome: "Basculante", loja: "", preco: 0, st: "cotando", cots: [] },
+      { id: "ap5", cat: "Cozinha", nome: "Ilha da cozinha", loja: "", preco: 0, st: "cotando", cots: [] },
+      { id: "ap6", cat: "Iluminação", nome: "Luminárias na casa inteira", loja: "", preco: 0, st: "cotando", cots: [] },
+      { id: "ap7", cat: "Banheiro", nome: "Box de vidro", loja: "", preco: 0, st: "cotando", cots: [] },
+      { id: "ap8", cat: "Banheiro", nome: "Chuveiro", loja: "", preco: 0, st: "cotando", cots: [] },
+      { id: "ap9", cat: "Banheiro", nome: "Aquecedor a gás", loja: "", preco: 0, st: "cotando", cots: [] },
+      { id: "ap10", cat: "Banheiro", nome: "Suportes de banheiro (shampoo, sabonete, toalha e papel)", loja: "", preco: 0, st: "cotando", cots: [] },
+      { id: "ap11", cat: "Piso / Geral", nome: "Piso na casa inteira", loja: "", preco: 0, st: "cotando", cots: [] }
+    ]
+  };
+}
+
+function criarCasaInicial() {
+  return {
+    id: "casa-que-vagou",
+    nome: "Casa que vagou",
+    local: "Casa de aluguel",
+    tipo: "Casa",
+    status: "Vago",
+    aluguel: 1400,
+    cond: 0,
+    iptu: 0,
+    mesesObra: 0,
+    simModo: "dir",
+    trilha: "dir",
+    garantia: "caucao_vista",
+    parcelas: 12,
+    campos: { inq: "", cpf: "", inicio: "", venc: "5" },
+    done: {},
+    categorias: [...DEFAULT_CATS],
+    itens: [
+      { id: "cs1", cat: "Pintura / Reparos", nome: "Pintura interna geral", loja: "", preco: 0, st: "cotando", cots: [] },
+      { id: "cs2", cat: "Pintura / Reparos", nome: "Revisão elétrica, torneiras e fechaduras", loja: "", preco: 0, st: "cotando", cots: [] },
+      { id: "cs3", cat: "Pintura / Reparos", nome: "Limpeza geral pós-saída", loja: "", preco: 0, st: "cotando", cots: [] }
+    ]
+  };
+}
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return structuredClone(DEFAULT_STATE);
-    const parsed = JSON.parse(raw);
-    return {
-      ...DEFAULT_STATE,
-      ...parsed,
-      campos: { ...DEFAULT_STATE.campos, ...(parsed.campos || {}) },
-      done: { ...(parsed.done || {}) }
-    };
-  } catch {
-    return structuredClone(DEFAULT_STATE);
-  }
+    const rawV2 = localStorage.getItem(STORAGE_V2);
+    if (rawV2) {
+      const parsed = JSON.parse(rawV2);
+      if (parsed && Array.isArray(parsed.imoveis) && parsed.imoveis.length > 0) {
+        return parsed;
+      }
+    }
+  } catch {}
+  let v1 = null;
+  try {
+    const rawV1 = localStorage.getItem(STORAGE_V1);
+    if (rawV1) v1 = JSON.parse(rawV1);
+  } catch {}
+  return {
+    tab: "inicio",
+    carteiraView: "todos", // "todos" ou id do imóvel na aba Início
+    activeImovelId: "ape-vila-remedios",
+    caminhoView: "dir",
+    modelo: "contrato",
+    filtroObra: "todos",
+    imoveis: [criarApeInicial(v1), criarCasaInicial()]
+  };
 }
 
 let state = loadState();
-let confirmReset = false;
+let cotsAbertas = {};
+let confirmDelItem = null;
+let confirmResetChk = false;
+let editingImovelId = null;
+let confirmDelImv = false;
 
 function saveState() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch {}
+  try { localStorage.setItem(STORAGE_V2, JSON.stringify(state)); } catch {}
+}
+
+function escHtml(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 function fmtBRL(v) {
-  return "R$ " + Math.round(v).toLocaleString("pt-BR");
+  return "R$ " + Math.round(Number(v) || 0).toLocaleString("pt-BR");
 }
 
 function fmtBRLCents(v) {
-  return "R$ " + Number(v).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return "R$ " + (Number(v) || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 function toast(msg) {
@@ -706,11 +1018,24 @@ function toast(msg) {
   window._tToast = setTimeout(() => el.classList.remove("vis"), 2600);
 }
 
-// ===== CÁLCULOS CENTRAIS =====
-function calc() {
-  const aluguel = Math.max(0, Number(state.aluguel) || 0);
-  const cond = Math.max(0, Number(state.cond) || 0);
-  const iptu = Math.max(0, Number(state.iptu) || 0);
+function getImovelAtivo() {
+  let imv = state.imoveis.find(i => i.id === state.activeImovelId);
+  if (!imv) {
+    imv = state.imoveis[0];
+    state.activeImovelId = imv.id;
+  }
+  if (!Array.isArray(imv.categorias) || !imv.categorias.length) imv.categorias = [...DEFAULT_CATS];
+  if (!Array.isArray(imv.itens)) imv.itens = [];
+  if (!imv.campos) imv.campos = { inq: "", cpf: "", inicio: "", venc: "5" };
+  if (!imv.done) imv.done = {};
+  return imv;
+}
+
+// ===== CÁLCULOS =====
+function calcImovel(imv) {
+  const aluguel = Math.max(0, Number(imv.aluguel) || 0);
+  const cond = Math.max(0, Number(imv.cond) || 0);
+  const iptu = Math.max(0, Number(imv.iptu) || 0);
   const pacote = aluguel + cond + iptu;
   const rendaMin = pacote * 3;
 
@@ -718,293 +1043,814 @@ function calc() {
   const qaPiso = aluguel > 0 && aluguel * 0.093 < 160;
   const liqQaMes = Math.max(0, aluguel - taxaQaMes);
   const totalDir12 = aluguel * 12;
-  const totalQa12 = liqQaMes * 11; // 1º mês quita corretagem + 11 meses líquidos
+  const totalQa12 = liqQaMes * 11;
   const ecoAno = Math.max(0, totalDir12 - totalQa12);
   const pctQaAno = totalDir12 > 0 ? ((totalDir12 - totalQa12) / totalDir12) * 100 : 0;
 
   const caucaoBase = aluguel * 3;
   const caucaoTotalCartao = caucaoBase * 1.15;
-  const parcelas = Math.min(12, Math.max(2, Number(state.parcelas) || 12));
+  const parcelas = Math.min(12, Math.max(2, Number(imv.parcelas) || 12));
   const valorParcela = caucaoTotalCartao / parcelas;
-
   const fiancaMin = Math.round(aluguel * 0.08);
   const fiancaMax = Math.round(aluguel * 0.20);
+
+  const mesesObra = Math.max(0, Number(imv.mesesObra) || 0);
+  const custoVazio = mesesObra * (cond + iptu);
+  const totalItens = (imv.itens || []).reduce((s, it) => s + Math.max(0, Number(it.preco) || 0), 0);
+  const totalObra = totalItens + custoVazio;
+  const pagoObra = (imv.itens || []).filter(i => i.st === "comprado" || i.st === "instalado").reduce((s, it) => s + Math.max(0, Number(it.preco) || 0), 0);
+  const faltaObra = Math.max(0, totalItens - pagoObra);
+  const prontosObra = (imv.itens || []).filter(i => i.st === "instalado").length;
+  const qtdObra = (imv.itens || []).length;
+
+  const pbDir = aluguel > 0 && totalObra > 0 ? totalObra / aluguel : 0;
+  const pbQa = aluguel > 0 && totalObra > 0 && liqQaMes > 0 ? 1 + (totalObra / liqQaMes) : 0;
 
   return {
     aluguel, cond, iptu, pacote, rendaMin,
     taxaQaMes, qaPiso, liqQaMes, totalDir12, totalQa12, ecoAno, pctQaAno,
-    caucaoBase, caucaoTotalCartao, parcelas, valorParcela,
-    fiancaMin, fiancaMax
+    caucaoBase, caucaoTotalCartao, parcelas, valorParcela, fiancaMin, fiancaMax,
+    mesesObra, custoVazio, totalItens, totalObra, pagoObra, faltaObra, prontosObra, qtdObra, pbDir, pbQa
   };
 }
 
-function labelGarantia(g) {
-  if (g === "caucao_vista") return "Caução à vista (3 meses)";
-  if (g === "caucao_12x") return "Caução " + state.parcelas + "× no cartão (+15%)";
+function labelGarantia(imv) {
+  if (imv.garantia === "caucao_vista") return "Caução à vista (3 meses)";
+  if (imv.garantia === "caucao_12x") return "Caução " + (imv.parcelas || 12) + "× no cartão (+15%)";
   return "Seguro-fiança";
-}
-
-// ===== CHECKLIST DINÂMICA =====
-function getFases(trilha) {
-  const c = calc();
-  let txtGarantia = "Fechar Seguro-fiança (Porto Seguro ou Tokio Marine via corretor)";
-  let detGarantia = "Custo R$ 0 pra você — o inquilino paga cerca de " + fmtBRL(c.fiancaMin) + " a " + fmtBRL(c.fiancaMax) + "/mês. CredPago não opera sem imobiliária.";
-
-  if (state.garantia === "caucao_vista") {
-    txtGarantia = "Receber a caução à vista de " + fmtBRL(c.caucaoBase) + " antes de entregar as chaves";
-    detGarantia = "Equivalente a 3 aluguéis, guardada em poupança vinculada para devolução ao final se não houver pendências.";
-  } else if (state.garantia === "caucao_12x") {
-    txtGarantia = "Passar a caução parcelada no cartão: " + c.parcelas + "× de " + fmtBRLCents(c.valorParcela);
-    detGarantia = "3 aluguéis (" + fmtBRL(c.caucaoBase) + ") + 15% de acréscimo de parcelamento = " + fmtBRL(c.caucaoTotalCartao) + " total. Só entregar as chaves após aprovação no cartão.";
-  }
-
-  if (trilha === "qa") {
-    return [
-      {
-        titulo: "1. Cadastro e anúncio",
-        itens: [
-          { id: "q1", t: "Cadastrar o apê no QuintoAndar e agendar fotógrafo gratuito", d: "Se o condomínio comportar, teste anunciar entre R$ 2.150 e R$ 2.200 para compensar os 9,3%.", link: { url: "https://www.quintoandar.com.br/anunciar-imovel", txt: "Abrir anúncio QuintoAndar ↗" } },
-          { id: "q2", t: "Conferir se condomínio (" + fmtBRL(c.cond) + ") e IPTU (" + fmtBRL(c.iptu) + ") estão corretos", d: "A taxa mensal de 9,3% incide apenas sobre o valor do aluguel." }
-        ]
-      },
-      {
-        titulo: "2. Proposta e vistoria de entrada",
-        itens: [
-          { id: "q3", t: "Revisar a vistoria de entrada foto por foto antes de aprovar", d: "Etapa mais importante na plataforma: ela é a base para qualquer reparo na saída do inquilino." },
-          { id: "q4", t: "Enviar o Regimento Interno do condomínio para o inquilino", d: "Deixa registradas as regras de barulho, lixo, pet, mudança e garagem desde o início." }
-        ]
-      },
-      {
-        titulo: "3. Proteções no app e portaria",
-        itens: [
-          { id: "q5", t: "Ativar o Condomínio Garantido dentro do aplicativo", d: "Garante que o condomínio seja pago em dia mesmo em caso de atraso do inquilino." },
-          { id: "q6", t: "Confirmar cadastro do inquilino na portaria do condomínio", d: "Envie cópia do contrato para a administradora liberar acessos corretamente." }
-        ]
-      },
-      {
-        titulo: "4. Rotina e Imposto de Renda",
-        itens: [
-          { id: "q7", t: "Conferir o repasse todo dia 12 e guardar o informe anual", d: "1º mês quita a corretagem; do 2º mês em diante cai " + fmtBRL(c.liqQaMes) + "/mês. A taxa mensal pode ser abatida no IR." }
-        ]
-      }
-    ];
-  }
-
-  return [
-    {
-      titulo: "1. Preparo do apê e anúncio",
-      itens: [
-        { id: "d1", t: "Tirar fotos claras de todos os cômodos e área de lazer do condomínio", d: "Luz natural, cortinas abertas e celular na horizontal valorizam os 42 m²." },
-        { id: "d2", t: "Publicar anúncio com pacote transparente (" + fmtBRL(c.pacote) + "/mês)", d: "Aluguel " + fmtBRL(c.aluguel) + " + condomínio " + fmtBRL(c.cond) + " + IPTU " + fmtBRL(c.iptu) + ". Já informar as 3 opções de garantia." }
-      ]
-    },
-    {
-      titulo: "2. Filtro do inquilino antes da chave",
-      itens: [
-        { id: "d3", t: "Comprovar renda mínima de 3× o pacote (" + fmtBRL(c.rendaMin) + "/mês)", d: "Pedir 3 últimos holerites, extrato/dec. de IR e documento com foto." },
-        { id: "d4", t: "Consultar CPF no Serasa e checar processos grátis no TJSP", d: "Verifique se não há histórico de ação de despejo ou cobrança de aluguel.", link: { url: "https://esaj.tjsp.jus.br/cpopg/open.do", txt: "Consultar no TJSP ↗" } }
-      ]
-    },
-    {
-      titulo: "3. Blindagem (garantia + seguro do prédio)",
-      itens: [
-        { id: "d5", t: txtGarantia, d: detGarantia },
-        { id: "d6", t: "Contratar Seguro Incêndio + Danos a Terceiros no seu CPF", d: "R$ 15 a R$ 70/mês — protege contra vazamento no vizinho de baixo e incêndio. Reembolso previsto no contrato." }
-      ]
-    },
-    {
-      titulo: "4. Contrato + Regimento + Gov.br",
-      itens: [
-        { id: "d7", t: "Preencher o contrato na aba Modelos e anexar o Regimento Interno", d: "Já inclui repasse de multas do prédio, proibição de obra sem ART e a garantia escolhida." },
-        { id: "d8", t: "Assinar o PDF pelo Gov.br (você e o inquilino, conta Prata/Ouro)", d: "Salve o PDF limpo na aba Modelos e assine online sem ir ao cartório.", link: { url: "https://assinador.iti.br/", txt: "Abrir assinador Gov.br ↗" } }
-      ]
-    },
-    {
-      titulo: "5. Vistoria em vídeo e entrega das chaves",
-      itens: [
-        { id: "d9", t: "Gravar vídeo contínuo testando torneiras, descarga, tomadas e pintura", d: "Assinar o roteiro de vistoria e o termo de entrega de chaves no mesmo dia." },
-        { id: "d10", t: "Cadastrar inquilino na portaria + exigir troca de luz (Enel) e gás em 15 dias", d: "Envie cópia do contrato à administradora do condomínio." }
-      ]
-    },
-    {
-      titulo: "6. Rotina mensal sem dor de cabeça",
-      itens: [
-        { id: "d11", t: "Conferir pagamento do condomínio e IPTU todo mês", d: "Ou você paga e cobra tudo junto no Pix, ou pede o comprovante todo mês (mensagem pronta na aba Modelos)." },
-        { id: "d12", t: "Guardar pasta no celular com contrato, vídeo de vistoria e recibos", d: "Facilita o reajuste anual pelo IPCA e a declaração do Imposto de Renda." }
-      ]
-    }
-  ];
 }
 
 // ===== NAVEGAÇÃO =====
 function irTab(tab) {
   state.tab = tab;
+  if (tab !== "inicio" && state.carteiraView === "todos") {
+    // Mantém activeImovelId válido para as abas individuais
+    getImovelAtivo();
+  }
   saveState();
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("ativa", v.id === "view-" + tab));
   document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  renderAll();
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
+function selecionarImovelGlobal(id) {
+  if (id === "todos") {
+    state.carteiraView = "todos";
+    state.tab = "inicio";
+  } else {
+    state.activeImovelId = id;
+    state.carteiraView = id;
+  }
+  confirmResetChk = false;
+  confirmDelItem = null;
+  saveState();
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("ativa", v.id === "view-" + state.tab));
+  document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === state.tab));
+  renderAll();
+}
+
+function renderPropBar() {
+  const bar = document.getElementById("propBarGlobal");
+  const isTodosAtivo = state.tab === "inicio" && state.carteiraView === "todos";
+  let html = `<button type="button" class="${isTodosAtivo ? "ativo" : ""}" onclick="selecionarImovelGlobal('todos')">Todos (${state.imoveis.length})</button>`;
+  state.imoveis.forEach(imv => {
+    const ativo = !isTodosAtivo && state.activeImovelId === imv.id;
+    html += `<button type="button" class="${ativo ? "ativo" : ""}" onclick="selecionarImovelGlobal('${escHtml(imv.id)}')">${escHtml(imv.nome)}</button>`;
+  });
+  html += `<button type="button" class="add" onclick="abrirModalImovel()">+ Novo imóvel</button>`;
+  bar.innerHTML = html;
+}
+
+// ===== MODAL IMÓVEL (CRIAR / EDITAR / EXCLUIR) =====
+function abrirModalImovel(id) {
+  editingImovelId = id || null;
+  confirmDelImv = false;
+  const btnEx = document.getElementById("btnExcluirImv");
+  if (editingImovelId) {
+    const imv = state.imoveis.find(i => i.id === editingImovelId);
+    if (!imv) return;
+    document.getElementById("modalImvTitulo").textContent = "Editar imóvel";
+    document.getElementById("fImvNome").value = imv.nome;
+    document.getElementById("fImvLocal").value = imv.local || "";
+    document.getElementById("fImvTipo").value = imv.tipo || "Apartamento";
+    document.getElementById("fImvStatus").value = imv.status || "Em reforma";
+    document.getElementById("fImvAlug").value = imv.aluguel || 0;
+    document.getElementById("fImvCond").value = imv.cond || 0;
+    document.getElementById("fImvIptu").value = imv.iptu || 0;
+    btnEx.style.display = state.imoveis.length > 1 ? "inline-flex" : "none";
+    btnEx.textContent = "Apagar";
+  } else {
+    document.getElementById("modalImvTitulo").textContent = "Novo imóvel";
+    document.getElementById("fImvNome").value = "";
+    document.getElementById("fImvLocal").value = "";
+    document.getElementById("fImvTipo").value = "Casa";
+    document.getElementById("fImvStatus").value = "Em reforma";
+    document.getElementById("fImvAlug").value = "1500";
+    document.getElementById("fImvCond").value = "0";
+    document.getElementById("fImvIptu").value = "0";
+    btnEx.style.display = "none";
+  }
+  document.getElementById("modalImovel").classList.add("aberto");
+}
+
+function fecharModalImovel() {
+  document.getElementById("modalImovel").classList.remove("aberto");
+}
+
+function salvarModalImovel() {
+  const nome = document.getElementById("fImvNome").value.trim();
+  if (!nome) { toast("Digite o apelido do imóvel"); return; }
+  const local = document.getElementById("fImvLocal").value.trim();
+  const tipo = document.getElementById("fImvTipo").value;
+  const status = document.getElementById("fImvStatus").value;
+  const aluguel = Math.max(0, Number(document.getElementById("fImvAlug").value) || 0);
+  const cond = Math.max(0, Number(document.getElementById("fImvCond").value) || 0);
+  const iptu = Math.max(0, Number(document.getElementById("fImvIptu").value) || 0);
+
+  if (editingImovelId) {
+    const imv = state.imoveis.find(i => i.id === editingImovelId);
+    if (imv) {
+      imv.nome = nome; imv.local = local || tipo; imv.tipo = tipo;
+      imv.status = status; imv.aluguel = aluguel; imv.cond = cond; imv.iptu = iptu;
+    }
+    toast("Imóvel atualizado!");
+  } else {
+    const id = "imv-" + Date.now();
+    state.imoveis.push({
+      id, nome, local: local || tipo, tipo, status, aluguel, cond, iptu,
+      mesesObra: 0, simModo: "dir", trilha: "dir", garantia: "caucao_vista", parcelas: 12,
+      campos: { inq: "", cpf: "", inicio: "", venc: "5" },
+      done: {},
+      categorias: [...DEFAULT_CATS],
+      itens: []
+    });
+    state.activeImovelId = id;
+    state.carteiraView = id;
+    toast("Imóvel '" + nome + "' adicionado!");
+  }
+  saveState();
+  fecharModalImovel();
+  renderAll();
+}
+
+function excluirImovelModal() {
+  if (!editingImovelId || state.imoveis.length <= 1) return;
+  if (!confirmDelImv) {
+    confirmDelImv = true;
+    document.getElementById("btnExcluirImv").textContent = "Confirmar exclusão";
+    toast("Toque novamente para apagar este imóvel");
+    return;
+  }
+  state.imoveis = state.imoveis.filter(i => i.id !== editingImovelId);
+  state.activeImovelId = state.imoveis[0].id;
+  state.carteiraView = "todos";
+  saveState();
+  fecharModalImovel();
+  renderAll();
+  toast("Imóvel removido");
+}
+
+// ===== MODAL CATEGORIAS =====
+function abrirModalCat() {
+  document.getElementById("fNovaCat").value = "";
+  renderCatsModal();
+  document.getElementById("modalCat").classList.add("aberto");
+}
+
+function fecharModalCat() {
+  document.getElementById("modalCat").classList.remove("aberto");
+}
+
+function renderCatsModal() {
+  const imv = getImovelAtivo();
+  const cont = document.getElementById("listaCatsModal");
+  cont.innerHTML = imv.categorias.map(cat => `<span class="cat-pill">${escHtml(cat)}</span>`).join("");
+}
+
+function adicionarCategoria() {
+  const inp = document.getElementById("fNovaCat");
+  const nome = inp.value.trim();
+  if (!nome) { toast("Digite o nome da categoria ou cômodo"); return; }
+  const imv = getImovelAtivo();
+  if (!imv.categorias.some(c => c.toLowerCase() === nome.toLowerCase())) {
+    imv.categorias.push(nome);
+    saveState();
+    toast("Categoria '" + nome + "' criada!");
+  } else {
+    toast("Essa categoria já existe");
+  }
+  inp.value = "";
+  renderCatsModal();
+  renderSelectCats();
+}
+
+function renderSelectCats() {
+  const imv = getImovelAtivo();
+  const sel = document.getElementById("niCat");
+  if (!sel) return;
+  const atual = sel.value;
+  sel.innerHTML = imv.categorias.map(c => `<option value="${escHtml(c)}">${escHtml(c)}</option>`).join("") +
+    `<option value="__nova__">+ Criar nova categoria...</option>`;
+  if (atual && imv.categorias.includes(atual)) sel.value = atual;
+}
+
+function onNiCatChange(val) {
+  document.getElementById("boxNiNovaCat").style.display = val === "__nova__" ? "block" : "none";
+}
+
+// ===== INÍCIO: CARTEIRA & INDIVIDUAL =====
+function renderInicio() {
+  const isTodos = state.carteiraView === "todos";
+  document.getElementById("inicioTodos").style.display = isTodos ? "block" : "none";
+  document.getElementById("inicioIndividual").style.display = isTodos ? "none" : "block";
+
+  if (isTodos) {
+    let somaInv = 0, somaPago = 0, somaAlugado = 0, somaPotencial = 0;
+    state.imoveis.forEach(imv => {
+      const c = calcImovel(imv);
+      somaInv += c.totalObra;
+      somaPago += c.pagoObra;
+      somaPotencial += c.aluguel;
+      if (imv.status === "Alugado") somaAlugado += c.aluguel;
+    });
+    const pbGeral = somaPotencial > 0 && somaInv > 0 ? somaInv / somaPotencial : 0;
+
+    document.getElementById("chipQtdCarteira").textContent = state.imoveis.length + (state.imoveis.length === 1 ? " imóvel" : " imóveis");
+    document.getElementById("cartHeroInv").textContent = fmtBRL(somaInv);
+    document.getElementById("cartAlugadoHoje").textContent = fmtBRL(somaAlugado) + "/mês";
+    document.getElementById("cartPotencialTotal").textContent = fmtBRL(somaPotencial) + "/mês";
+    document.getElementById("cartPagoTotal").textContent = fmtBRL(somaPago);
+    document.getElementById("cartPaybackGeral").textContent = pbGeral > 0 ? pbGeral.toFixed(1).replace(".", ",") + " meses" : "—";
+
+    const listaEl = document.getElementById("listaImoveisCarteira");
+    listaEl.innerHTML = "";
+    state.imoveis.forEach(imv => {
+      const c = calcImovel(imv);
+      const pct = c.qtdObra > 0 ? Math.round((c.prontosObra / c.qtdObra) * 100) : 0;
+      const chipCls = imv.status === "Alugado" ? "ok" : (imv.status === "Em reforma" ? "alerta" : "");
+      const card = document.createElement("div");
+      card.className = "imv-card";
+      card.onclick = () => {
+        state.activeImovelId = imv.id;
+        state.carteiraView = imv.id;
+        saveState();
+        renderAll();
+      };
+      card.innerHTML = `
+        <div class="imv-top">
+          <div style="min-width:0">
+            <strong style="font-size:15.5px">${escHtml(imv.nome)}</strong>
+            <div class="small" style="margin-top:2px">${escHtml(imv.local || imv.tipo)} · ${c.prontosObra}/${c.qtdObra} itens prontos</div>
+          </div>
+          <span class="chip ${chipCls}">${escHtml(imv.status)}</span>
+        </div>
+        <div class="imv-meta">
+          <div><small>Aluguel</small><b class="num">${fmtBRL(c.aluguel)}</b></div>
+          <div><small>Obra total</small><b class="num">${fmtBRL(c.totalObra)}</b></div>
+          <div><small>Se paga em</small><b class="num" style="color:var(--ac-tx)">${c.pbDir > 0 ? c.pbDir.toFixed(1).replace(".", ",") + " m" : "—"}</b></div>
+        </div>
+        <div class="mini-bar"><i style="--p:${Math.max(pct > 0 ? 10 : 0, pct)}%"></i></div>
+      `;
+      listaEl.appendChild(card);
+    });
+    return;
+  }
+
+  // Individual
+  const imv = getImovelAtivo();
+  const c = calcImovel(imv);
+  document.getElementById("indSubTop").textContent = (imv.local || imv.tipo);
+  document.getElementById("indTituloTop").textContent = imv.nome;
+  document.getElementById("indStatusChip").textContent = imv.status;
+  document.getElementById("resumoObraInicio").textContent = "Obra: " + fmtBRL(c.totalObra) + " · " + c.prontosObra + "/" + c.qtdObra + " itens instalados";
+
+  document.getElementById("inAluguel").value = imv.aluguel;
+  document.getElementById("inCond").value = imv.cond;
+  document.getElementById("inIptu").value = imv.iptu;
+
+  document.getElementById("simBtnDir").classList.toggle("ativo", imv.simModo === "dir");
+  document.getElementById("simBtnQa").classList.toggle("ativo", imv.simModo === "qa");
+  if (imv.simModo === "qa") {
+    document.getElementById("simLabelHero").textContent = "Cai na conta (a partir do 2º mês)";
+    document.getElementById("simHero").innerHTML = fmtBRL(c.liqQaMes) + "<small>/mês</small>";
+    document.getElementById("simDetalheHero").textContent =
+      "1º mês quita corretagem (" + fmtBRL(c.aluguel) + ") · taxa mensal " + fmtBRL(c.taxaQaMes) + (c.qaPiso ? " (piso R$ 160)" : " (9,3%)");
+  } else {
+    document.getElementById("simLabelHero").textContent = "Cai na conta (desde o 1º mês)";
+    document.getElementById("simHero").innerHTML = fmtBRL(c.aluguel) + "<small>/mês</small>";
+    document.getElementById("simDetalheHero").textContent =
+      "Sem corretagem nem taxa mensal · garantia ativa: " + labelGarantia(imv);
+  }
+
+  document.getElementById("valDir12").textContent = fmtBRL(c.totalDir12);
+  document.getElementById("valQa12").textContent = fmtBRL(c.totalQa12);
+  document.getElementById("subQa12").textContent = c.qaPiso ? "12 meses líquidos (1º aluguel + piso R$ 160/mês)" : "12 meses líquidos (1º aluguel + 9,3%/mês)";
+  const pctQaBar = c.totalDir12 > 0 ? Math.max(58, Math.min(100, Math.round((c.totalQa12 / c.totalDir12) * 100))) : 0;
+  document.getElementById("barDir").style.setProperty("--p", c.totalDir12 > 0 ? "100%" : "0%");
+  document.getElementById("barQa").style.setProperty("--p", pctQaBar + "%");
+  document.getElementById("valPacote").textContent = fmtBRL(c.pacote) + "/mês";
+  document.getElementById("valRendaMin").textContent = fmtBRL(c.rendaMin) + "/mês";
+
+  renderGarantiasInto("garGridInicio", imv);
+}
+
 function setSimModo(m) {
-  state.simModo = m;
+  const imv = getImovelAtivo();
+  imv.simModo = m;
   saveState();
   renderAll();
 }
 
-function setCaminhoView(c) {
-  state.caminhoView = c;
+function onValorImovelChange() {
+  const imv = getImovelAtivo();
+  imv.aluguel = Math.max(0, Number(document.getElementById("inAluguel").value) || 0);
+  imv.cond = Math.max(0, Number(document.getElementById("inCond").value) || 0);
+  imv.iptu = Math.max(0, Number(document.getElementById("inIptu").value) || 0);
   saveState();
   renderAll();
 }
 
-function setTrilha(t) {
-  state.trilha = t;
-  confirmReset = false;
-  saveState();
-  renderAll();
+// ===== OBRA & COTAÇÕES =====
+function renderObra() {
+  const imv = getImovelAtivo();
+  const c = calcImovel(imv);
+  document.getElementById("obraTituloImovel").textContent = imv.nome;
+  document.getElementById("inMesesObra").value = c.mesesObra;
+  document.getElementById("obraCustoVazioTxt").textContent = c.custoVazio > 0
+    ? "+ " + fmtBRL(c.custoVazio) + " de cond./IPTU vazio"
+    : "Sem custo extra de vazio";
+
+  atualizaObraKPIs(imv);
+  renderSelectCats();
+
+  document.querySelectorAll("#obraFiltros button").forEach(b => {
+    b.classList.toggle("ativo", b.dataset.f === state.filtroObra);
+  });
+
+  const itensFilt = state.filtroObra === "todos" ? imv.itens : imv.itens.filter(i => i.st === state.filtroObra);
+  const cont = document.getElementById("obraLista");
+  cont.innerHTML = "";
+
+  if (!itensFilt.length) {
+    cont.innerHTML = `<div class="card" style="text-align:center"><p class="muted">Nenhum item aqui ainda. Toque em <strong>+ Item</strong> lá em cima para cadastrar.</p></div>`;
+    return;
+  }
+
+  // Agrupar respeitando a ordem das categorias do imóvel
+  const grupos = new Map();
+  imv.categorias.forEach(cat => grupos.set(cat, []));
+  itensFilt.forEach(it => {
+    const k = it.cat || "Geral";
+    if (!grupos.has(k)) grupos.set(k, []);
+    grupos.get(k).push(it);
+  });
+
+  const labelsSt = { cotando: "Cotando", comprado: "Comprado", instalado: "Instalado ✓" };
+
+  grupos.forEach((arr, cat) => {
+    if (!arr.length) return;
+    const sub = arr.reduce((s, x) => s + Math.max(0, Number(x.preco) || 0), 0);
+    const h = document.createElement("div");
+    h.className = "amb-head";
+    h.innerHTML = `<span>${escHtml(cat)} (${arr.length})</span><b class="num">${fmtBRL(sub)}</b>`;
+    cont.appendChild(h);
+
+    arr.forEach(it => {
+      const box = document.createElement("div");
+      box.className = "obra-it";
+      const aberta = !!cotsAbertas[it.id];
+      const qtdCots = (it.cots || []).length;
+      const isConfDel = confirmDelItem === it.id;
+
+      let cotsHtml = "";
+      if (aberta) {
+        const listCots = (it.cots || []).map((ct, idx) => `
+          <div class="cot-opt">
+            <span>${escHtml(ct.l)}</span>
+            <button type="button" class="btn sua sm" style="padding:5px 10px;min-height:30px;font-size:12px" onclick="escolherCot('${escHtml(it.id)}',${idx})">${fmtBRL(ct.v)} · usar</button>
+          </div>
+        `).join("") || `<div class="small" style="padding-bottom:6px">Anote até 3 lojas abaixo para comparar preços.</div>`;
+
+        cotsHtml = `
+          <div class="cot-box">
+            ${listCots}
+            ${qtdCots < 3 ? `
+              <div class="cot-add-row">
+                <input id="cotL-${escHtml(it.id)}" type="text" placeholder="Loja / pessoa">
+                <input id="cotV-${escHtml(it.id)}" class="num" type="number" inputmode="numeric" min="0" placeholder="R$">
+                <button type="button" class="btn ac sm" onclick="addCotacao('${escHtml(it.id)}')">+</button>
+              </div>
+            ` : `<div class="small" style="margin-top:6px">Limite de 3 cotações neste item.</div>`}
+          </div>
+        `;
+      }
+
+      box.innerHTML = `
+        <div class="obra-row">
+          <div style="min-width:0">
+            <div class="obra-nome">${escHtml(it.nome)}</div>
+            <div class="obra-loja">${escHtml(it.loja || "Toque ao lado para pôr o preço")}</div>
+          </div>
+          <div class="preco-inp">
+            <span>R$</span>
+            <input class="num" type="number" inputmode="numeric" min="0" step="10" value="${it.preco ? it.preco : ""}" placeholder="0" oninput="mudarPrecoItem('${escHtml(it.id)}',this.value)">
+          </div>
+        </div>
+        <div class="obra-foot">
+          <button type="button" class="st-btn ${it.st}" onclick="ciclarStatusItem('${escHtml(it.id)}')">${labelsSt[it.st]}</button>
+          <div class="obra-actions-r">
+            <button type="button" class="txt-btn" onclick="toggleCotsItem('${escHtml(it.id)}')">Cotações${qtdCots ? " (" + qtdCots + ")" : ""} ${aberta ? "▴" : "▾"}</button>
+            <button type="button" class="txt-btn del ${isConfDel ? "conf" : ""}" onclick="apagarItem('${escHtml(it.id)}')">${isConfDel ? "Confirmar?" : "Apagar"}</button>
+          </div>
+        </div>
+        ${cotsHtml}
+      `;
+      cont.appendChild(box);
+    });
+  });
 }
 
-function ativarTrilha(t) {
-  state.trilha = t;
-  state.simModo = t;
-  confirmReset = false;
-  saveState();
-  renderAll();
-  toast(t === "qa" ? "Trilha QuintoAndar ativada!" : "Trilha Aluguel Direto ativada!");
-  irTab("checklist");
+function atualizaObraKPIs(imv) {
+  const c = calcImovel(imv);
+  document.getElementById("obraTotalGeral").textContent = fmtBRL(c.totalObra);
+  document.getElementById("obraItensFeitos").textContent = c.prontosObra + "/" + c.qtdObra + " prontos";
+  document.getElementById("obraPaybackDir").textContent = c.pbDir > 0 ? c.pbDir.toFixed(1).replace(".", ",") + " meses" : "—";
+  document.getElementById("obraPaybackQa").textContent = c.pbQa > 0 ? c.pbQa.toFixed(1).replace(".", ",") + " meses" : "—";
+  const pctPago = c.totalItens > 0 ? Math.round((c.pagoObra / c.totalItens) * 100) : 0;
+  document.getElementById("obraBarPago").style.setProperty("--p", Math.max(pctPago > 0 ? 18 : 0, pctPago) + "%");
+  document.getElementById("obraPagoTxt").textContent = "Já pago: " + fmtBRL(c.pagoObra);
+  document.getElementById("obraFaltaTxt").textContent = "Falta: " + fmtBRL(c.faltaObra);
 }
 
-function setGarantia(g) {
-  state.garantia = g;
+function onMesesObraChange() {
+  const imv = getImovelAtivo();
+  imv.mesesObra = Math.max(0, Number(document.getElementById("inMesesObra").value) || 0);
   saveState();
-  renderAll();
+  const c = calcImovel(imv);
+  document.getElementById("obraCustoVazioTxt").textContent = c.custoVazio > 0 ? "+ " + fmtBRL(c.custoVazio) + " de cond./IPTU vazio" : "Sem custo extra de vazio";
+  atualizaObraKPIs(imv);
 }
 
-function setParcelas(n) {
-  state.parcelas = Number(n) || 12;
-  state.garantia = "caucao_12x";
+function mudarPrecoItem(itId, val) {
+  const imv = getImovelAtivo();
+  const it = imv.itens.find(x => x.id === itId);
+  if (!it) return;
+  it.preco = Math.max(0, Number(val) || 0);
   saveState();
-  renderAll();
+  atualizaObraKPIs(imv);
+  // Atualiza subtotais de categoria sem recriar o input em foco
+  document.querySelectorAll("#obraLista .amb-head").forEach(h => {
+    const label = h.querySelector("span").textContent;
+    const cat = label.replace(/\s*\(\d+\)$/, "");
+    const sub = imv.itens.filter(x => (x.cat || "Geral") === cat && (state.filtroObra === "todos" || x.st === state.filtroObra)).reduce((s, x) => s + (Number(x.preco) || 0), 0);
+    h.querySelector("b").textContent = fmtBRL(sub);
+  });
 }
 
-function setModelo(m) {
-  state.modelo = m;
+function ciclarStatusItem(itId) {
+  const ordem = ["cotando", "comprado", "instalado"];
+  const imv = getImovelAtivo();
+  const it = imv.itens.find(x => x.id === itId);
+  if (!it) return;
+  it.st = ordem[(ordem.indexOf(it.st) + 1) % ordem.length];
+  confirmDelItem = null;
   saveState();
-  renderModelos();
+  renderObra();
 }
 
-function onValorChange() {
-  state.aluguel = Number(document.getElementById("inAluguel").value) || 0;
-  state.cond = Number(document.getElementById("inCond").value) || 0;
-  state.iptu = Number(document.getElementById("inIptu").value) || 0;
-  saveState();
-  renderAll();
+function toggleCotsItem(itId) {
+  cotsAbertas[itId] = !cotsAbertas[itId];
+  renderObra();
 }
 
-function onModeloFieldChange() {
-  state.campos.inq = document.getElementById("mInq").value;
-  state.campos.cpf = document.getElementById("mCpf").value;
-  state.campos.inicio = document.getElementById("mInicio").value;
-  state.campos.venc = document.getElementById("mVenc").value || "5";
+function addCotacao(itId) {
+  const imv = getImovelAtivo();
+  const it = imv.itens.find(x => x.id === itId);
+  if (!it) return;
+  const loja = document.getElementById("cotL-" + itId).value.trim();
+  const val = Math.max(0, Number(document.getElementById("cotV-" + itId).value) || 0);
+  if (!loja || !val) { toast("Informe a loja e o valor da cotação"); return; }
+  it.cots = it.cots || [];
+  it.cots.push({ l: loja, v: val });
+  if (!it.preco) { it.preco = val; it.loja = loja; }
   saveState();
-  renderModelos();
+  renderObra();
+  toast("Cotação salva!");
 }
 
-// ===== RENDER GARANTIAS (REUTILIZÁVEL EM INÍCIO E CAMINHOS) =====
-function renderGarantiasInto(containerId) {
-  const c = calc();
+function escolherCot(itId, idx) {
+  const imv = getImovelAtivo();
+  const it = imv.itens.find(x => x.id === itId);
+  if (!it || !it.cots || !it.cots[idx]) return;
+  it.preco = it.cots[idx].v;
+  it.loja = it.cots[idx].l;
+  cotsAbertas[itId] = false;
+  saveState();
+  renderObra();
+  toast("Preço atualizado: " + it.loja + " (" + fmtBRL(it.preco) + ")");
+}
+
+function apagarItem(itId) {
+  if (confirmDelItem !== itId) {
+    confirmDelItem = itId;
+    renderObra();
+    toast("Toque em 'Confirmar?' para apagar o item");
+    return;
+  }
+  const imv = getImovelAtivo();
+  imv.itens = imv.itens.filter(x => x.id !== itId);
+  confirmDelItem = null;
+  saveState();
+  renderObra();
+  toast("Item removido");
+}
+
+function setFiltroObra(f) {
+  state.filtroObra = f;
+  saveState();
+  renderObra();
+}
+
+function toggleFormNovoItem(force) {
+  const el = document.getElementById("formNovoItem");
+  const abrir = typeof force === "boolean" ? force : el.style.display === "none";
+  el.style.display = abrir ? "block" : "none";
+  if (abrir) {
+    renderSelectCats();
+    document.getElementById("boxNiNovaCat").style.display = "none";
+    document.getElementById("niNome").focus();
+  }
+}
+
+function salvarNovoItem() {
+  const imv = getImovelAtivo();
+  const nome = document.getElementById("niNome").value.trim();
+  if (!nome) { toast("Digite o nome do item"); return; }
+  let cat = document.getElementById("niCat").value;
+  if (cat === "__nova__") {
+    const nova = document.getElementById("niNovaCat").value.trim();
+    if (!nova) { toast("Digite o nome da nova categoria"); return; }
+    if (!imv.categorias.some(c => c.toLowerCase() === nova.toLowerCase())) imv.categorias.push(nova);
+    cat = nova;
+  }
+  const preco = Math.max(0, Number(document.getElementById("niPreco").value) || 0);
+  const loja = document.getElementById("niLoja").value.trim();
+  const st = document.getElementById("niSt").value;
+
+  imv.itens.unshift({ id: "it-" + Date.now(), cat, nome, loja, preco, st, cots: [] });
+  document.getElementById("niNome").value = "";
+  document.getElementById("niPreco").value = "";
+  document.getElementById("niLoja").value = "";
+  document.getElementById("niNovaCat").value = "";
+  toggleFormNovoItem(false);
+  saveState();
+  renderObra();
+  toast("Item adicionado em " + cat + "!");
+}
+
+function enviarObraWhats() {
+  const imv = getImovelAtivo();
+  const c = calcImovel(imv);
+  const grupos = {};
+  imv.itens.forEach(it => { (grupos[it.cat || "Geral"] = grupos[it.cat || "Geral"] || []).push(it); });
+  let txt = `*Obra e Cotações — ${imv.nome}*\nTotal: ${fmtBRL(c.totalObra)} (Já pago: ${fmtBRL(c.pagoObra)} | Falta: ${fmtBRL(c.faltaObra)})\nRetorno (Aluguel Direto): ${c.pbDir > 0 ? c.pbDir.toFixed(1).replace(".", ",") + " meses" : "—"}\n`;
+  Object.entries(grupos).forEach(([cat, arr]) => {
+    txt += `\n*${cat}*\n`;
+    arr.forEach(it => {
+      const tag = it.st === "instalado" ? "[OK]" : (it.st === "comprado" ? "[Comprado]" : "[Cotando]");
+      txt += `- ${it.nome}: ${it.preco ? fmtBRL(it.preco) : "sem preço"} ${tag}${it.loja ? " (" + it.loja + ")" : ""}\n`;
+    });
+  });
+  window.open("https://wa.me/?text=" + encodeURIComponent(txt.trim()), "_blank", "noopener,noreferrer");
+}
+
+// ===== GARANTIAS & CAMINHOS =====
+function renderGarantiasInto(containerId, imv) {
+  const c = calcImovel(imv);
   const el = document.getElementById(containerId);
+  if (!el) return;
   const optsParcelas = Array.from({ length: 11 }, (_, i) => i + 2).map(n =>
     `<option value="${n}" ${n === c.parcelas ? "selected" : ""}>${n}× de ${fmtBRLCents(c.caucaoTotalCartao / n)}</option>`
   ).join("");
 
   el.innerHTML = `
-    <div class="gar-opt ${state.garantia === "fianca" ? "sel" : ""}" role="button" tabindex="0" onclick="setGarantia('fianca')">
-      <div class="gar-top">
-        <strong>1. Seguro-fiança</strong>
-        <span class="chip ${state.garantia === "fianca" ? "ok" : ""}">R$ 0 pra você</span>
-      </div>
-      <div class="gar-desc">Pago pelo inquilino via corretor (Porto Seguro ou Tokio Marine). Estimativa pro inquilino: <strong>${fmtBRL(c.fiancaMin)} a ${fmtBRL(c.fiancaMax)}/mês</strong> (cobre aluguel, condomínio, IPTU e danos).</div>
+    <div class="gar-opt ${imv.garantia === "fianca" ? "sel" : ""}" role="button" tabindex="0" onclick="setGarantia('fianca')">
+      <div class="gar-top"><strong>1. Seguro-fiança</strong><span class="chip ${imv.garantia === "fianca" ? "ok" : ""}">R$ 0 pra você</span></div>
+      <div class="gar-desc">Pago pelo inquilino via corretor (Porto Seguro ou Tokio Marine). Estimativa pro inquilino: <strong>${fmtBRL(c.fiancaMin)} a ${fmtBRL(c.fiancaMax)}/mês</strong>.</div>
     </div>
-
-    <div class="gar-opt ${state.garantia === "caucao_vista" ? "sel" : ""}" role="button" tabindex="0" onclick="setGarantia('caucao_vista')">
-      <div class="gar-top">
-        <strong>2. Caução à vista (3 meses)</strong>
-        <span class="chip num ${state.garantia === "caucao_vista" ? "ok" : ""}">${fmtBRL(c.caucaoBase)}</span>
-      </div>
-      <div class="gar-desc">Depósito único de 3 aluguéis antes das chaves. Fica guardado em poupança vinculada e volta corrigido ao inquilino na saída se estiver tudo certo.</div>
+    <div class="gar-opt ${imv.garantia === "caucao_vista" ? "sel" : ""}" role="button" tabindex="0" onclick="setGarantia('caucao_vista')">
+      <div class="gar-top"><strong>2. Caução à vista (3 meses)</strong><span class="chip num ${imv.garantia === "caucao_vista" ? "ok" : ""}">${fmtBRL(c.caucaoBase)}</span></div>
+      <div class="gar-desc">Depósito único de 3 aluguéis antes das chaves em poupança vinculada. Devolvido ao final se estiver tudo certo.</div>
     </div>
-
-    <div class="gar-opt ${state.garantia === "caucao_12x" ? "sel" : ""}" role="button" tabindex="0" onclick="setGarantia('caucao_12x')">
-      <div class="gar-top">
-        <strong>3. Caução parcelada no cartão (+15%)</strong>
-        <span class="chip num ${state.garantia === "caucao_12x" ? "ok" : ""}">${c.parcelas}× de ${fmtBRLCents(c.valorParcela)}</span>
-      </div>
-      <div class="gar-desc">3 aluguéis (${fmtBRL(c.caucaoBase)}) com 15% de acréscimo de parcelamento no cartão = <strong class="num">${fmtBRL(c.caucaoTotalCartao)}</strong> no total.</div>
+    <div class="gar-opt ${imv.garantia === "caucao_12x" ? "sel" : ""}" role="button" tabindex="0" onclick="setGarantia('caucao_12x')">
+      <div class="gar-top"><strong>3. Caução parcelada no cartão (+15%)</strong><span class="chip num ${imv.garantia === "caucao_12x" ? "ok" : ""}">${c.parcelas}× de ${fmtBRLCents(c.valorParcela)}</span></div>
+      <div class="gar-desc">3 aluguéis (${fmtBRL(c.caucaoBase)}) com 15% de acréscimo de parcelamento = <strong class="num">${fmtBRL(c.caucaoTotalCartao)}</strong> total.</div>
       <div class="gar-parcelas" onclick="event.stopPropagation()">
         <span class="small">Simular parcelas:</span>
-        <select aria-label="Número de parcelas da caução" onchange="setParcelas(this.value)">${optsParcelas}</select>
+        <select aria-label="Parcelas da caução" onchange="setParcelas(this.value)">${optsParcelas}</select>
       </div>
     </div>
   `;
 }
 
-// ===== RENDER CHECKLIST =====
+function setGarantia(g) {
+  const imv = getImovelAtivo();
+  imv.garantia = g;
+  saveState();
+  renderAll();
+}
+
+function setParcelas(n) {
+  const imv = getImovelAtivo();
+  imv.parcelas = Number(n) || 12;
+  imv.garantia = "caucao_12x";
+  saveState();
+  renderAll();
+}
+
+function setCaminhoView(v) {
+  state.caminhoView = v;
+  saveState();
+  renderCaminhos();
+}
+
+function renderCaminhos() {
+  const imv = getImovelAtivo();
+  const c = calcImovel(imv);
+  document.getElementById("camImvSub").textContent = imv.nome;
+  document.getElementById("camBtnDir").classList.toggle("ativo", state.caminhoView === "dir");
+  document.getElementById("camBtnQa").classList.toggle("ativo", state.caminhoView === "qa");
+  document.getElementById("camDir").style.display = state.caminhoView === "dir" ? "block" : "none";
+  document.getElementById("camQa").style.display = state.caminhoView === "qa" ? "block" : "none";
+  document.getElementById("camEcoAno").innerHTML = "+" + fmtBRL(c.ecoAno) + " <small>a mais</small>";
+  document.getElementById("camQaPct").innerHTML = c.pctQaAno.toFixed(1).replace(".", ",") + "% <small>no 1º ano</small>";
+  document.getElementById("camQaResumo").textContent =
+    "1º aluguel de corretagem (" + fmtBRL(c.aluguel) + ") + taxa mensal de " + fmtBRL(c.taxaQaMes) +
+    (c.qaPiso ? " (piso mínimo)" : " (9,3%)") + ". Em contrato de 30 meses, dilui pra cerca de 12,3%.";
+  renderGarantiasInto("garGridCaminhos", imv);
+}
+
+function ativarTrilha(t) {
+  const imv = getImovelAtivo();
+  imv.trilha = t;
+  imv.simModo = t;
+  saveState();
+  toast(t === "qa" ? "Trilha QuintoAndar ativada!" : "Trilha Aluguel Direto ativada!");
+  irTab("checklist");
+}
+
+// ===== CHECKLIST (ADAPTADA PARA APARTAMENTO × CASA) =====
+function getFases(imv) {
+  const c = calcImovel(imv);
+  const ehApe = imv.tipo === "Apartamento";
+  let txtGar = "Fechar Seguro-fiança (Porto Seguro ou Tokio Marine via corretor)";
+  let detGar = "Custo R$ 0 pra você — inquilino paga cerca de " + fmtBRL(c.fiancaMin) + " a " + fmtBRL(c.fiancaMax) + "/mês.";
+  if (imv.garantia === "caucao_vista") {
+    txtGar = "Receber a caução à vista de " + fmtBRL(c.caucaoBase) + " antes das chaves";
+    detGar = "3 aluguéis em poupança vinculada para devolução ao fim se sem pendências.";
+  } else if (imv.garantia === "caucao_12x") {
+    txtGar = "Passar caução no cartão: " + c.parcelas + "× de " + fmtBRLCents(c.valorParcela);
+    detGar = "3 aluguéis + 15% = " + fmtBRL(c.caucaoTotalCartao) + " total. Só entregar as chaves após aprovação.";
+  }
+
+  if (imv.trilha === "qa") {
+    const fasesQa = [
+      {
+        titulo: "1. Cadastro e anúncio",
+        itens: [
+          { id: "q1", t: "Cadastrar no QuintoAndar e agendar fotógrafo gratuito", d: "Anúncio e fotos sem custo inicial.", link: { url: "https://www.quintoandar.com.br/anunciar-imovel", txt: "Abrir QuintoAndar ↗" } },
+          { id: "q2", t: "Conferir aluguel (" + fmtBRL(c.aluguel) + ") e encargos no anúncio", d: "A taxa de 9,3% incide só sobre o aluguel." }
+        ]
+      },
+      {
+        titulo: "2. Proposta e vistoria de entrada",
+        itens: [
+          { id: "q3", t: "Revisar a vistoria de entrada foto por foto antes de aprovar", d: "É o que garante reparos ao final do contrato." }
+        ]
+      }
+    ];
+    if (ehApe) {
+      fasesQa.push({
+        titulo: "3. Condomínio e portaria",
+        itens: [
+          { id: "q4", t: "Ativar o Condomínio Garantido no app do QuintoAndar", d: "Evita que atraso do inquilino vire dívida do prédio pra você." },
+          { id: "q5", t: "Cadastrar o inquilino na portaria + enviar Regimento Interno", d: "Deixa as regras do prédio claras desde o dia 1." }
+        ]
+      });
+    }
+    fasesQa.push({
+      titulo: (ehApe ? "4" : "3") + ". Acompanhamento",
+      itens: [
+        { id: "q6", t: "Conferir repasse no dia 12 e guardar informe anual pro IR", d: "1º mês quita corretagem; do 2º em diante cai " + fmtBRL(c.liqQaMes) + "/mês." }
+      ]
+    });
+    return fasesQa;
+  }
+
+  const fasesDir = [
+    {
+      titulo: "1. Preparo e anúncio",
+      itens: [
+        { id: "d1", t: "Concluir itens essenciais na aba Obra e tirar fotos com luz natural", d: "Fotos horizontais claras destacam bem o imóvel." },
+        { id: "d2", t: "Publicar anúncio transparente (" + fmtBRL(c.pacote) + "/mês)", d: "Já informe as 3 opções de garantia aceitas." }
+      ]
+    },
+    {
+      titulo: "2. Filtro do inquilino antes da chave",
+      itens: [
+        { id: "d3", t: "Comprovar renda de 3× o pacote (" + fmtBRL(c.rendaMin) + "/mês)", d: "Pedir 3 holerites ou declaração de IR + documento com foto." },
+        { id: "d4", t: "Consultar CPF no Serasa e processos grátis no TJSP", d: "Checar se não há histórico de despejo ou dívida de aluguel.", link: { url: "https://esaj.tjsp.jus.br/cpopg/open.do", txt: "Consultar no TJSP ↗" } }
+      ]
+    },
+    {
+      titulo: "3. Blindagem (garantia + seguro)",
+      itens: [
+        { id: "d5", t: txtGar, d: detGar },
+        { id: "d6", t: "Contratar Seguro Incêndio + Danos a Terceiros no seu CPF", d: "R$ 15 a R$ 70/mês com reembolso pelo inquilino previsto no contrato." }
+      ]
+    },
+    {
+      titulo: "4. Contrato e assinatura no Gov.br",
+      itens: [
+        { id: "d7", t: ehApe ? "Preencher o contrato na aba Modelos e anexar o Regimento Interno" : "Preencher o contrato residencial na aba Modelos", d: "Já inclui a garantia escolhida e regras de obras." },
+        { id: "d8", t: "Assinar o PDF pelo Gov.br (você e o inquilino, conta Prata/Ouro)", d: "Salve o PDF limpo e assine online sem cartório.", link: { url: "https://assinador.iti.br/", txt: "Abrir assinador Gov.br ↗" } }
+      ]
+    },
+    {
+      titulo: "5. Vistoria em vídeo e entrega das chaves",
+      itens: [
+        { id: "d9", t: "Gravar vídeo contínuo testando torneiras, descarga, tomadas e pintura", d: "Assinar laudo de vistoria e termo de chaves no mesmo dia." },
+        { id: "d10", t: ehApe ? "Cadastrar na portaria + exigir troca de luz e gás em 15 dias" : "Exigir transferência das contas de água e luz para o CPF dele em 15 dias", d: "Evita que contas fiquem no seu nome." }
+      ]
+    },
+    {
+      titulo: "6. Rotina mensal",
+      itens: [
+        { id: "d11", t: ehApe ? "Conferir pagamento do condomínio e IPTU todo mês" : "Conferir pagamento do aluguel e contas todo mês", d: "Mensagem pronta de acompanhamento na aba Modelos." },
+        { id: "d12", t: "Guardar contrato, vídeo de vistoria e recibos em pasta do celular", d: "Facilita reajuste anual pelo IPCA e Imposto de Renda." }
+      ]
+    }
+  ];
+  return fasesDir;
+}
+
+function setTrilha(t) {
+  const imv = getImovelAtivo();
+  imv.trilha = t;
+  confirmResetChk = false;
+  saveState();
+  renderAll();
+}
+
 function renderChecklist() {
-  const fases = getFases(state.trilha);
+  const imv = getImovelAtivo();
+  const fases = getFases(imv);
+  document.getElementById("chkImvSub").textContent = imv.nome;
+  document.getElementById("chkTabDir").classList.toggle("ativo", imv.trilha === "dir");
+  document.getElementById("chkTabQa").classList.toggle("ativo", imv.trilha === "qa");
+
   const cont = document.getElementById("chkLista");
   cont.innerHTML = "";
-
-  let total = 0, feitos = 0, primeiroPendente = null;
-  const idxPrimeiraAberta = fases.findIndex(f => f.itens.some(i => !state.done[i.id]));
+  let total = 0, feitos = 0;
+  const idxAberta = fases.findIndex(f => f.itens.some(i => !imv.done[i.id]));
 
   fases.forEach((f, idx) => {
-    const fFeitos = f.itens.filter(i => !!state.done[i.id]).length;
+    const fFeitos = f.itens.filter(i => !!imv.done[i.id]).length;
     total += f.itens.length;
     feitos += fFeitos;
-    if (!primeiroPendente) {
-      const pend = f.itens.find(i => !state.done[i.id]);
-      if (pend) primeiroPendente = pend.t;
-    }
 
-    const aberta = idx === (idxPrimeiraAberta >= 0 ? idxPrimeiraAberta : 0);
     const div = document.createElement("div");
-    div.className = "fase" + (aberta ? " aberta" : "");
+    div.className = "fase" + (idx === (idxAberta >= 0 ? idxAberta : 0) ? " aberta" : "");
     div.innerHTML = `
       <button type="button" class="fase-h" onclick="this.parentElement.classList.toggle('aberta')">
-        <div>
-          <div class="ft">${f.titulo}</div>
-          <small class="num">${fFeitos} de ${f.itens.length} concluídos</small>
-        </div>
+        <div><div class="ft">${escHtml(f.titulo)}</div><small class="num">${fFeitos} de ${f.itens.length} concluídos</small></div>
         <span class="chev">▾</span>
       </button>
       <div class="fase-c"></div>
     `;
     const body = div.querySelector(".fase-c");
     f.itens.forEach(item => {
-      const checked = !!state.done[item.id];
+      const checked = !!imv.done[item.id];
       const lbl = document.createElement("label");
       lbl.className = "chk-item" + (checked ? " feito" : "");
       const linkHtml = item.link
-        ? `<a class="chk-extra-link" href="${item.link.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${item.link.txt}</a>`
+        ? `<a class="chk-extra-link" href="${item.link.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${escHtml(item.link.txt)}</a>`
         : "";
       lbl.innerHTML = `
         <input type="checkbox" ${checked ? "checked" : ""}>
-        <div>
-          <span class="ct">${item.t}</span>
-          <span class="cd">${item.d}</span>
-          ${linkHtml}
-        </div>
+        <div><span class="ct">${escHtml(item.t)}</span><span class="cd">${escHtml(item.d)}</span>${linkHtml}</div>
       `;
       lbl.querySelector("input").addEventListener("change", e => {
-        state.done[item.id] = e.target.checked;
-        confirmReset = false;
+        imv.done[item.id] = e.target.checked;
+        confirmResetChk = false;
         saveState();
         renderChecklist();
-        const todos = getFases(state.trilha).flatMap(x => x.itens);
-        if (e.target.checked && todos.every(x => state.done[x.id])) {
+        if (state.carteiraView !== "todos") renderInicio();
+        const todos = getFases(imv).flatMap(x => x.itens);
+        if (e.target.checked && todos.every(x => imv.done[x.id])) {
           confete();
-          toast("Parabéns, Viviane! Todos os passos concluídos!");
+          toast("Todos os passos concluídos!");
         }
       });
       body.appendChild(lbl);
@@ -1019,85 +1865,97 @@ function renderChecklist() {
   document.getElementById("chkStatusTxt").textContent = pct + "% concluído";
   document.getElementById("chkResta").textContent = feitos === total ? "Tudo pronto!" : "Faltam " + (total - feitos);
 
-  // Sincroniza Início
+  // Sincroniza anel na tela Início Individual
   document.getElementById("anelInicio").style.setProperty("--p", pct);
   document.getElementById("pctInicio").textContent = pct + "%";
-  document.getElementById("resumoInicio").textContent = feitos + " de " + total + " passos feitos";
-  document.getElementById("proxPassoTxt").textContent = primeiroPendente || "Todos os passos concluídos — apê pronto para locação!";
+  document.getElementById("resumoInicio").textContent = feitos + " de " + total + " passos da locação";
 
-  const btnReset = document.getElementById("btnResetChk");
-  btnReset.textContent = confirmReset ? "Confirmar limpeza" : "Limpar marcações";
-  btnReset.className = confirmReset ? "btn sm ac" : "btn sm sua";
+  const btnR = document.getElementById("btnResetChk");
+  btnR.textContent = confirmResetChk ? "Confirmar limpeza" : "Limpar marcações";
+  btnR.className = confirmResetChk ? "btn sm ac" : "btn sm sua";
 }
 
 function pedirResetChk() {
-  if (!confirmReset) {
-    confirmReset = true;
+  if (!confirmResetChk) {
+    confirmResetChk = true;
     renderChecklist();
-    toast("Toque novamente em 'Confirmar limpeza' para zerar");
+    toast("Toque novamente para zerar");
     return;
   }
-  getFases(state.trilha).flatMap(f => f.itens).forEach(i => { delete state.done[i.id]; });
-  confirmReset = false;
+  const imv = getImovelAtivo();
+  getFases(imv).flatMap(f => f.itens).forEach(i => { delete imv.done[i.id]; });
+  confirmResetChk = false;
   saveState();
-  renderChecklist();
+  renderAll();
   toast("Marcações limpas");
 }
 
-// ===== TEXTOS DOS MODELOS (ZERO AVISO JURÍDICO) =====
-function getClausulaGarantia() {
-  const c = calc();
-  if (state.garantia === "caucao_vista") {
-    return `CLÁUSULA 3ª — GARANTIA LOCATÍCIA (CAUÇÃO À VISTA)
-Como garantia das obrigações deste contrato, o(a) LOCATÁRIO(A) deposita previamente à entrega das chaves a caução equivalente a 3 (três) meses de aluguel, no valor total de ${fmtBRL(c.caucaoBase)}, mantida em conta poupança vinculada. Ao término da locação, comprovada a inexistência de débitos de aluguel, condomínio, IPTU, consumo e reparos de vistoria, o valor será restituído corrigido nos termos da Lei nº 8.245/91.`;
-  }
-  if (state.garantia === "caucao_12x") {
-    return `CLÁUSULA 3ª — GARANTIA LOCATÍCIA (CAUÇÃO PARCELADA NO CARTÃO)
-Como garantia das obrigações deste contrato, fica pactuada caução equivalente a 3 (três) meses de aluguel (${fmtBRL(c.caucaoBase)}), com opção de pagamento parcelado no cartão de crédito em ${c.parcelas}x de ${fmtBRLCents(c.valorParcela)}, totalizando ${fmtBRL(c.caucaoTotalCartao)} (já incluído o acréscimo de 15% referente aos custos de parcelamento no cartão), quitado antes da entrega das chaves. Ao término da locação, inexistindo débitos ou danos apurados na vistoria de saída, será restituído o valor principal da caução (${fmtBRL(c.caucaoBase)}).`;
-  }
-  return `CLÁUSULA 3ª — GARANTIA LOCATÍCIA (SEGURO-FIANÇA)
-Como garantia integral deste contrato, o(a) LOCATÁRIO(A) contrata e mantém vigente durante toda a locação apólice de Seguro-Fiança Locatícia (Porto Seguro, Tokio Marine ou equivalente), tendo a LOCADORA como beneficiária, com cobertura para aluguéis, condomínio, IPTU, multas contratuais e danos ao imóvel, obrigando-se à renovação anual até a efetiva devolução das chaves.`;
+// ===== MODELOS =====
+function setModelo(m) {
+  state.modelo = m;
+  saveState();
+  renderModelos();
 }
 
-function getDocumentoTexto(tipo) {
-  const c = calc();
-  const inq = state.campos.inq.trim() || "[NOME COMPLETO DO(A) INQUILINO(A)]";
-  const cpf = state.campos.cpf.trim() || "[000.000.000-00]";
-  const ini = state.campos.inicio.trim() || "[DD/MM/AAAA]";
-  const venc = state.campos.venc || "5";
+function onModeloFieldChange() {
+  const imv = getImovelAtivo();
+  imv.campos.inq = document.getElementById("mInq").value;
+  imv.campos.cpf = document.getElementById("mCpf").value;
+  imv.campos.inicio = document.getElementById("mInicio").value;
+  imv.campos.venc = document.getElementById("mVenc").value || "5";
+  saveState();
+  renderModelos();
+}
+
+function getClausulaGarantia(imv) {
+  const c = calcImovel(imv);
+  if (imv.garantia === "caucao_vista") {
+    return `CLÁUSULA 3ª — GARANTIA LOCATÍCIA (CAUÇÃO À VISTA)
+O(A) LOCATÁRIO(A) deposita previamente à entrega das chaves caução equivalente a 3 (três) meses de aluguel (${fmtBRL(c.caucaoBase)}), mantida em poupança vinculada e restituída corrigida ao término da locação, comprovada a inexistência de débitos ou danos.`;
+  }
+  if (imv.garantia === "caucao_12x") {
+    return `CLÁUSULA 3ª — GARANTIA LOCATÍCIA (CAUÇÃO PARCELADA NO CARTÃO)
+Fica pactuada caução equivalente a 3 (três) meses de aluguel (${fmtBRL(c.caucaoBase)}), parcelada no cartão de crédito em ${c.parcelas}x de ${fmtBRLCents(c.valorParcela)}, totalizando ${fmtBRL(c.caucaoTotalCartao)} (com acréscimo de 15% referente aos custos de parcelamento no cartão), quitada antes da entrega das chaves. Ao término da locação, inexistindo débitos ou danos, será restituído o valor principal da caução (${fmtBRL(c.caucaoBase)}).`;
+  }
+  return `CLÁUSULA 3ª — GARANTIA LOCATÍCIA (SEGURO-FIANÇA)
+O(A) LOCATÁRIO(A) contrata e mantém vigente apólice de Seguro-Fiança Locatícia (Porto Seguro, Tokio Marine ou equivalente), tendo a LOCADORA como beneficiária, cobrindo aluguéis, encargos, multas contratuais e danos ao imóvel, com renovação anual obrigatória até a entrega das chaves.`;
+}
+
+function getDocumentoTexto(imv, tipo) {
+  const c = calcImovel(imv);
+  const ehApe = imv.tipo === "Apartamento";
+  const inq = (imv.campos.inq || "").trim() || "[NOME COMPLETO DO(A) INQUILINO(A)]";
+  const cpf = (imv.campos.cpf || "").trim() || "[000.000.000-00]";
+  const ini = (imv.campos.inicio || "").trim() || "[DD/MM/AAAA]";
+  const venc = imv.campos.venc || "5";
 
   if (tipo === "contrato") {
-    return `CONTRATO DE LOCAÇÃO RESIDENCIAL — APARTAMENTO EM CONDOMÍNIO
+    const clCond = ehApe
+      ? `\nCLÁUSULA 4ª — CONDOMÍNIO, IPTU E REGIMENTO INTERNO\nO(A) LOCATÁRIO(A) obriga-se a pagar pontualmente o condomínio ordinário (referência ${fmtBRL(c.cond)}/mês) e IPTU (${fmtBRL(c.iptu)}/mês), enviando os comprovantes mensalmente à LOCADORA. Declara ainda receber o Regimento Interno anexo, assumindo integralmente qualquer multa aplicada pelo condomínio.\n`
+      : `\nCLÁUSULA 4ª — CONTAS E ENCARGOS\nCorrem por conta exclusiva do(a) LOCATÁRIO(A) as contas de água, energia elétrica, gás e IPTU (${fmtBRL(c.iptu)}/mês), com envio de comprovantes sempre que solicitado pela LOCADORA.\n`;
+
+    return `CONTRATO DE LOCAÇÃO RESIDENCIAL — ${ehApe ? "APARTAMENTO EM CONDOMÍNIO" : "CASA RESIDENCIAL"}
 
 LOCADORA: Viviane [Sobrenome completo], CPF [000.000.000-00].
 LOCATÁRIO(A): ${inq}, CPF ${cpf}.
-IMÓVEL: Apartamento residencial de 42 m², 2 dormitórios, localizado na Vila dos Remédios, São Paulo/SP (endereço completo: [Rua, nº, bloco/apto]).
+IMÓVEL: ${imv.nome} (${imv.local || imv.tipo}) — Endereço completo: [Rua, nº, complemento].
 
 CLÁUSULA 1ª — PRAZO
-O prazo da locação é de 30 (trinta) meses, com início em ${ini}. Após 12 (doze) meses de vigência, o(a) LOCATÁRIO(A) poderá rescindir o contrato sem multa mediante aviso prévio escrito com 30 (trinta) dias de antecedência. Antes de 12 meses, incide multa equivalente a 3 (três) aluguéis, reduzida proporcionalmente ao período cumprido.
+Prazo de 30 (trinta) meses a partir de ${ini}, podendo ser rescindido após 12 meses sem multa mediante aviso prévio de 30 dias. Antes de 12 meses incide multa de 3 aluguéis proporcional ao tempo restante.
 
-CLÁUSULA 2ª — ALUGUEL, ENCARGOS E REAJUSTE
-O aluguel mensal é de ${fmtBRL(c.aluguel)}, com vencimento todo dia ${venc} de cada mês, reajustado anualmente pela variação positiva do IPCA. Correm por conta exclusiva do(a) LOCATÁRIO(A) as despesas ordinárias de condomínio (referência atual: ${fmtBRL(c.cond)}/mês), IPTU (referência atual: ${fmtBRL(c.iptu)}/mês), energia elétrica, gás e demais consumos individuais. O atraso sujeita o débito a multa de 10% e juros de 1% ao mês.
+CLÁUSULA 2ª — ALUGUEL E REAJUSTE
+Aluguel mensal de ${fmtBRL(c.aluguel)}, vencimento todo dia ${venc}, reajustado anualmente pelo IPCA. Atraso sujeito a multa de 10% e juros de 1% ao mês.
 
-${getClausulaGarantia()}
+${getClausulaGarantia(imv)}
+${clCond}
+CLÁUSULA 5ª — OBRAS E ALTERAÇÕES
+É proibida qualquer reforma, alteração elétrica, hidráulica ou perfuração estrutural sem autorização prévia e por escrito da LOCADORA${ehApe ? " e emissão de ART/RRT exigida pelo condomínio" : ""}.
 
-CLÁUSULA 4ª — CONTROLE DE CONDOMÍNIO E IPTU
-O(A) LOCATÁRIO(A) compromete-se a quitar pontualmente o condomínio e o IPTU, enviando os comprovantes mensalmente à LOCADORA na data do aluguel (ou efetuando o pagamento do pacote completo diretamente à LOCADORA mediante boleto/Pix). O atraso de condomínio ou IPTU configura infração contratual sujeita à rescisão.
+CLÁUSULA 6ª — SEGURO INCÊNDIO E TERCEIROS
+O imóvel manterá seguro residencial cobrindo incêndio, raio, explosão e responsabilidade civil por danos a terceiros/vizinhos, contratado pela LOCADORA e reembolsado pelo(a) LOCATÁRIO(A).
 
-CLÁUSULA 5ª — CONDOMÍNIO E REGIMENTO INTERNO
-O(A) LOCATÁRIO(A) declara receber o Regimento Interno e a Convenção do Condomínio, comprometendo-se a cumpri-los integralmente. Qualquer multa ou penalidade aplicada pelo condomínio em razão de conduta do(a) LOCATÁRIO(A), moradores ou visitantes será reembolsada integralmente à LOCADORA no mês subsequente.
-
-CLÁUSULA 6ª — PROIBIÇÃO DE OBRAS E ALTERAÇÕES ESTRUTURAIS
-É expressamente vedada qualquer reforma, alteração elétrica, hidráulica, de revestimento ou perfuração estrutural sem autorização prévia e por escrito da LOCADORA e emissão da respectiva ART/RRT exigida pelo condomínio.
-
-CLÁUSULA 7ª — SEGURO INCÊNDIO E RESPONSABILIDADE CIVIL (TERCEIROS)
-O imóvel manterá seguro residencial vigente cobrindo incêndio, raio, explosão e responsabilidade civil por danos a terceiros e vizinhos, contratado pela LOCADORA e reembolsado integralmente pelo(a) LOCATÁRIO(A).
-
-CLÁUSULA 8ª — VISTORIA, DEVOLUÇÃO E TRANSFERÊNCIA DE CONTAS
-O imóvel é entregue conforme laudo e vídeo contínuo de vistoria de entrada, devendo ser devolvido nas mesmas condições, limpo e com pintura íntegra. O(A) LOCATÁRIO(A) obriga-se a transferir as contas de energia elétrica (Enel) e gás para o seu CPF em até 15 (quinze) dias contados de ${ini}.
-
-CLÁUSULA 9ª — COMUNICAÇÕES E ASSINATURA DIGITAL
-As partes reconhecem como válidas as notificações e envios de comprovantes por WhatsApp e e-mail, bem como a validade jurídica plena da assinatura eletrônica realizada pela plataforma Gov.br (Lei nº 14.063/2020 e Lei nº 14.620/2023).
+CLÁUSULA 7ª — VISTORIA, DEVOLUÇÃO E ASSINATURA DIGITAL
+O imóvel é entregue conforme laudo e vídeo contínuo de vistoria de entrada, devendo ser devolvido nas mesmas condições, limpo e pintado. Contas individuais devem ser transferidas para o CPF do(a) LOCATÁRIO(A) em até 15 dias. As partes reconhecem a validade plena de notificações por WhatsApp e assinatura eletrônica pelo Gov.br (Leis 14.063/2020 e 14.620/2023).
 
 São Paulo/SP, ${ini}.
 
@@ -1110,136 +1968,106 @@ LOCATÁRIO(A): ${inq}`;
 
   if (tipo === "vistoria") {
     return `LAUDO E ROTEIRO DE VISTORIA — ENTRADA E SAÍDA
+Imóvel: ${imv.nome} (${imv.local || imv.tipo})
+Locadora: Viviane · Locatário(a): ${inq} (CPF ${cpf}) · Data: ${ini}
 
-Imóvel: Apartamento 42 m², 2 dormitórios — Vila dos Remédios, São Paulo/SP
-Locadora: Viviane
-Locatário(a): ${inq} (CPF ${cpf})
-Data da vistoria: ${ini}
-
-1. SALA
-- Pintura de paredes e teto: [ ] Nova / intacta  [ ] Detalhes: _______________
-- Piso e rodapés: [ ] Íntegros  [ ] Detalhes: _______________
-- Janela, trilhos, vidros e trincos: [ ] OK  [ ] Detalhes: _______________
-- Tomadas, interruptores e ponto de luz: [ ] Testados e funcionando
-
-2. COZINHA E ÁREA DE SERVIÇO
-- Pia, torneira e pressão da água: [ ] Testada sem vazamento
-- Sifão e tubulação sob a pia: [ ] Seco e íntegro
-- Registro de gás e ponto de fogão: [ ] OK
-- Tanque, torneira e ponto de máquina de lavar: [ ] OK
-- Azulejos/revestimento e armários (se houver): [ ] OK
-
-3. BANHEIRO
-- Vaso sanitário e descarga: [ ] Testada sem vazamento
-- Box de vidro, trilho e vedação: [ ] Íntegros
-- Pia, torneira, espelho e ralo: [ ] OK
-- Ponto elétrico / chuveiro: [ ] Testado
-
-4. QUARTO 1 E QUARTO 2
-- Portas, dobradiças e fechaduras com chave: [ ] OK
-- Janelas/persianas e vidros: [ ] OK
-- Pintura, piso e tomadas: [ ] OK
-
-5. REGISTRO EM VÍDEO
-Foi gravado vídeo contínuo sem cortes nesta data (${ini}), demonstrando todos os cômodos, registros, torneiras e acabamentos, compartilhado entre as partes como anexo inseparável desta vistoria.
+• SALA: pintura, piso, rodapés, janelas, tomadas e luminárias.
+• COZINHA: gabinete, armários, pia, torneira, sifão, gás, depurador/ilha (se houver).
+• BANHEIRO: descarga, box, chuveiro, aquecedor, suportes, ralo e espelho.
+• QUARTOS: portas, fechaduras, janelas, pintura e pontos de luz.
+• ÁREA DE SERVIÇO / EXTERNA: tanque, torneira, registros e portões.
+• VÍDEO ANEXO: vídeo contínuo sem cortes gravado em ${ini}, compartilhado entre as partes.
 
 Assinado eletronicamente via Gov.br por Viviane e ${inq}.`;
   }
 
   return `TERMO DE ENTREGA DE CHAVES
+Imóvel: ${imv.nome} · Data: ${ini}
 
-Imóvel: Apartamento 42 m², 2 dormitórios — Vila dos Remédios, São Paulo/SP
-Data: ${ini}
+Eu, ${inq} (CPF ${cpf}), declaro ter recebido nesta data da proprietária Viviane:
+- [02] chaves da porta principal
+${ehApe ? "- [01] tag/cartão da portaria e controle de garagem (se aplicável)\n- [01] cópia do Regimento Interno do Condomínio" : "- [01] chave do portão externo"}
 
-Eu, ${inq}, inscrito(a) no CPF sob o nº ${cpf}, declaro ter recebido nesta data das mãos da proprietária Viviane as chaves e acessos do imóvel objeto do contrato de locação firmado entre as partes:
+Comprometo-me a transferir as contas de energia e água/gás para o meu CPF em até 15 dias e devolver todos os itens ao fim do contrato.
 
-- [02] chaves da porta de entrada do apartamento
-- [01] tag / cartão de acesso da portaria do condomínio
-- [01] controle de acesso da garagem (se aplicável)
-- [01] cópia do Regimento Interno do Condomínio
-
-Declaro estar ciente do prazo de até 15 (quinze) dias para transferir as titularidades de energia elétrica (Enel) e gás para o meu CPF, bem como da obrigatoriedade de devolução integral dos itens acima ao término da locação.
-
-São Paulo/SP, ${ini}.
-
-_______________________________________
-LOCADORA: Viviane
-
-_______________________________________
-LOCATÁRIO(A): ${inq}`;
+Assinado eletronicamente via Gov.br por Viviane e ${inq}.`;
 }
 
-function getMensagensWhats() {
-  const c = calc();
-  const inq = state.campos.inq.trim();
-  const saudInq = inq ? "Oi " + inq.split(" ")[0] : "Oi";
+function getMensagensWhats(imv) {
+  const c = calcImovel(imv);
+  const inq = (imv.campos.inq || "").trim();
+  const saud = inq ? "Oi " + inq.split(" ")[0] : "Oi";
+  const detalheEnc = imv.cond > 0 ? ` + ${fmtBRL(c.cond)} condomínio` : "";
+  const detalheIptu = imv.iptu > 0 ? ` + ${fmtBRL(c.iptu)} IPTU` : "";
 
   return [
     {
-      titulo: "1. Pré-filtro antes de agendar visita (com as 3 opções de garantia)",
-      texto: `Oi, tudo bem? O apartamento na Vila dos Remédios (42 m², 2 quartos) está disponível por ${fmtBRL(c.aluguel)} de aluguel + ${fmtBRL(c.cond)} de condomínio + ${fmtBRL(c.iptu)} de IPTU (pacote de ${fmtBRL(c.pacote)}/mês).
+      titulo: "1. Pré-filtro antes da visita (com as 3 opções de garantia)",
+      texto: `Oi, tudo bem? O imóvel (${imv.nome}) está disponível por ${fmtBRL(c.aluguel)}${detalheEnc}${detalheIptu} (pacote de ${fmtBRL(c.pacote)}/mês).
 
-Para agendarmos a visita, trabalho com renda comprovada de 3x o pacote (${fmtBRL(c.rendaMin)}/mês) e você pode escolher a garantia que ficar melhor pra você:
+Para agendarmos a visita, trabalho com renda comprovada de 3x o pacote (${fmtBRL(c.rendaMin)}/mês) e você pode escolher a garantia que ficar melhor:
 1) Seguro-fiança (Porto Seguro ou Tokio Marine)
 2) Caução à vista de 3 aluguéis (${fmtBRL(c.caucaoBase)})
-3) Caução parcelada no cartão em até ${c.parcelas}x de ${fmtBRLCents(c.valorParcela)} (com +15% de acréscimo de parcelamento)
+3) Caução parcelada no cartão em até ${c.parcelas}x de ${fmtBRLCents(c.valorParcela)} (com +15% de parcelamento)
 
-Se fizer sentido pra você, qual opção prefere e qual dia/horário fica bom pra visitar?`
+Qual opção fica melhor pra você e qual dia prefere visitar?`
     },
     {
-      titulo: "2. Pedido de documentos após aprovação da visita",
-      texto: `${saudInq}, tudo bem? Que bom que gostou do apartamento! Para seguirmos com o contrato, preciso que você me envie por aqui:
-- Foto do RG/CNH e CPF
-- 3 últimos holerites (ou última declaração de IR)
-- Comprovante de endereço atual
-- Qual garantia você vai escolher (Seguro-fiança, Caução à vista de ${fmtBRL(c.caucaoBase)} ou Caução parcelada no cartão em até ${c.parcelas}x)
+      titulo: "2. Pedido de documentos após aprovação",
+      texto: `${saud}, tudo bem? Para seguirmos com o contrato, pode me mandar por aqui:
+- RG/CNH e CPF
+- 3 últimos holerites (ou declaração de IR)
+- Comprovante de residência atual
+- Qual garantia vai escolher (Seguro-fiança, Caução à vista de ${fmtBRL(c.caucaoBase)} ou Caução parcelada em até ${c.parcelas}x)
 
-Assim que receber, já preparo o contrato pra assinarmos direto pelo Gov.br!`
+Assim que receber, já monto o contrato pra assinarmos pelo Gov.br!`
     },
     {
-      titulo: "3. Lembrete mensal do comprovante do condomínio",
-      texto: `${saudInq}, tudo bem? Passando só pra pedir o comprovante do pagamento do condomínio deste mês junto com o aluguel para deixarmos tudo organizadinho na pasta do apartamento. Obrigada!`
+      titulo: imv.tipo === "Apartamento" ? "3. Lembrete mensal do comprovante do condomínio" : "3. Lembrete mensal do aluguel",
+      texto: imv.tipo === "Apartamento"
+        ? `${saud}, tudo bem? Passando só pra registrar o comprovante do condomínio deste mês junto com o aluguel pra nossa organização. Obrigada!`
+        : `${saud}, tudo bem? Passando só pra confirmar o recebimento do aluguel deste mês e deixar tudo certinho na nossa pasta. Obrigada!`
     }
   ];
 }
 
 function renderModelos() {
-  document.querySelectorAll(".mod-tabs button").forEach(b => {
-    b.classList.toggle("ativo", b.dataset.mod === state.modelo);
-  });
-  document.getElementById("mGarantia").value = state.garantia;
+  const imv = getImovelAtivo();
+  document.getElementById("modImvSub").textContent = imv.nome;
+  document.getElementById("mInq").value = imv.campos.inq || "";
+  document.getElementById("mCpf").value = imv.campos.cpf || "";
+  document.getElementById("mInicio").value = imv.campos.inicio || "";
+  document.getElementById("mVenc").value = imv.campos.venc || "5";
+  document.getElementById("mGarantia").value = imv.garantia || "fianca";
 
+  document.querySelectorAll(".mod-tabs button").forEach(b => b.classList.toggle("ativo", b.dataset.mod === state.modelo));
   const isWhats = state.modelo === "whats";
   document.getElementById("boxDoc").style.display = isWhats ? "none" : "block";
   document.getElementById("boxWhats").style.display = isWhats ? "block" : "none";
 
   if (!isWhats) {
-    const titulos = {
-      contrato: "Contrato de Locação — Apartamento",
-      vistoria: "Roteiro de Vistoria (Entrada e Saída)",
-      chaves: "Termo de Entrega de Chaves"
-    };
+    const titulos = { contrato: "Contrato de Locação — " + imv.tipo, vistoria: "Roteiro de Vistoria", chaves: "Termo de Entrega de Chaves" };
     document.getElementById("docTitulo").textContent = titulos[state.modelo];
-    document.getElementById("docGarBadge").textContent = labelGarantia(state.garantia);
+    document.getElementById("docGarBadge").textContent = labelGarantia(imv);
     document.getElementById("docGarBadge").style.display = state.modelo === "contrato" ? "inline-flex" : "none";
-    document.getElementById("modPreview").textContent = getDocumentoTexto(state.modelo);
+    document.getElementById("modPreview").textContent = getDocumentoTexto(imv, state.modelo);
   } else {
-    const msgs = getMensagensWhats();
+    const msgs = getMensagensWhats(imv);
     const cont = document.getElementById("wppLista");
     cont.innerHTML = "";
-    msgs.forEach((m, idx) => {
+    msgs.forEach(m => {
       const box = document.createElement("div");
       box.className = "wpp-card";
       box.innerHTML = `
-        <strong style="font-size:14px">${m.titulo}</strong>
+        <strong style="font-size:14px">${escHtml(m.titulo)}</strong>
         <div class="wpp-text"></div>
         <div class="mod-acts" style="margin-top:12px">
-          <button class="btn sua sm" type="button" data-copy-idx="${idx}">Copiar mensagem</button>
+          <button class="btn sua sm" type="button">Copiar</button>
           <a class="btn wpp sm" href="https://wa.me/?text=${encodeURIComponent(m.texto)}" target="_blank" rel="noopener noreferrer">Enviar no WhatsApp ↗</a>
         </div>
       `;
       box.querySelector(".wpp-text").textContent = m.texto;
-      box.querySelector("[data-copy-idx]").addEventListener("click", () => copiarTexto(m.texto));
+      box.querySelector("button").addEventListener("click", () => copiarTexto(m.texto));
       cont.appendChild(box);
     });
   }
@@ -1248,96 +2076,81 @@ function renderModelos() {
 function copiarTexto(txt) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(txt).then(() => toast("Texto copiado!")).catch(() => fallbackCopy(txt));
-  } else {
-    fallbackCopy(txt);
-  }
+  } else fallbackCopy(txt);
 }
 
 function fallbackCopy(txt) {
   const ta = document.createElement("textarea");
-  ta.value = txt;
-  ta.style.position = "fixed";
-  ta.style.opacity = "0";
-  document.body.appendChild(ta);
-  ta.select();
+  ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
   try { document.execCommand("copy"); toast("Texto copiado!"); } catch { toast("Selecione e copie o texto acima"); }
   document.body.removeChild(ta);
 }
 
 function copiarDoc() {
-  copiarTexto(getDocumentoTexto(state.modelo));
+  copiarTexto(getDocumentoTexto(getImovelAtivo(), state.modelo));
 }
 
 function imprimirDoc() {
-  const titulos = {
-    contrato: "Contrato de Locação Residencial — Vila dos Remédios",
-    vistoria: "Laudo e Roteiro de Vistoria — Vila dos Remédios",
-    chaves: "Termo de Entrega de Chaves — Vila dos Remédios"
-  };
+  const imv = getImovelAtivo();
+  const titulos = { contrato: "Contrato de Locação — " + imv.nome, vistoria: "Laudo de Vistoria — " + imv.nome, chaves: "Termo de Entrega de Chaves — " + imv.nome };
   const sheet = document.getElementById("printSheet");
   sheet.innerHTML = "";
-  const h1 = document.createElement("h1");
-  h1.textContent = titulos[state.modelo] || "Documento";
-  const body = document.createElement("div");
-  body.textContent = getDocumentoTexto(state.modelo);
-  sheet.appendChild(h1);
-  sheet.appendChild(body);
+  const h1 = document.createElement("h1"); h1.textContent = titulos[state.modelo] || "Documento";
+  const body = document.createElement("div"); body.textContent = getDocumentoTexto(imv, state.modelo);
+  sheet.appendChild(h1); sheet.appendChild(body);
   window.print();
+}
+
+// ===== BACKUP EXPORTAR / RESTAURAR =====
+function exportarBackup() {
+  try {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const hoje = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = "backup-imoveis-viviane-" + hoje + ".json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast("Cópia salva! Pode guardar no WhatsApp ou Drive.");
+  } catch {
+    toast("Não foi possível exportar a cópia");
+  }
+}
+
+function restaurarBackup(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result || ""));
+      if (!parsed || !Array.isArray(parsed.imoveis) || !parsed.imoveis.length) throw new Error();
+      state = parsed;
+      saveState();
+      renderAll();
+      toast("Cópia restaurada com sucesso!");
+    } catch {
+      toast("Arquivo de cópia inválido");
+    }
+    input.value = "";
+  };
+  reader.readAsText(file);
 }
 
 // ===== RENDER GERAL =====
 function renderAll() {
-  const c = calc();
-  const trilhaNome = state.trilha === "qa" ? "QuintoAndar" : "Aluguel Direto";
-
-  document.getElementById("chipTrilhaTop").textContent = trilhaNome;
-  document.getElementById("trilhaInicioTxt").textContent = trilhaNome;
-  document.getElementById("sbTrilha").textContent = trilhaNome;
-
-  // Simulador
-  document.getElementById("simBtnDir").classList.toggle("ativo", state.simModo === "dir");
-  document.getElementById("simBtnQa").classList.toggle("ativo", state.simModo === "qa");
-  if (state.simModo === "qa") {
-    document.getElementById("simLabelHero").textContent = "Cai na conta (a partir do 2º mês)";
-    document.getElementById("simHero").innerHTML = fmtBRL(c.liqQaMes) + "<small>/mês</small>";
-    document.getElementById("simDetalheHero").textContent =
-      "1º mês quita corretagem (" + fmtBRL(c.aluguel) + ") · taxa mensal " + fmtBRL(c.taxaQaMes) + (c.qaPiso ? " (piso mínimo R$ 160)" : " (9,3%)");
-  } else {
-    document.getElementById("simLabelHero").textContent = "Cai na conta (desde o 1º mês)";
-    document.getElementById("simHero").innerHTML = fmtBRL(c.aluguel) + "<small>/mês</small>";
-    document.getElementById("simDetalheHero").textContent =
-      "Sem corretagem nem taxa mensal · garantia ativa: " + labelGarantia(state.garantia);
-  }
-
-  document.getElementById("valDir12").textContent = fmtBRL(c.totalDir12);
-  document.getElementById("valQa12").textContent = fmtBRL(c.totalQa12);
-  document.getElementById("subQa12").textContent = c.qaPiso
-    ? "12 meses líquidos (1º aluguel + piso R$ 160/mês)"
-    : "12 meses líquidos (1º aluguel + 9,3%/mês)";
-  const pctQaBar = c.totalDir12 > 0 ? Math.max(58, Math.min(100, Math.round((c.totalQa12 / c.totalDir12) * 100))) : 0;
-  document.getElementById("barDir").style.setProperty("--p", c.totalDir12 > 0 ? "100%" : "0%");
-  document.getElementById("barQa").style.setProperty("--p", pctQaBar + "%");
-
-  document.getElementById("valPacote").textContent = fmtBRL(c.pacote) + "/mês";
-  document.getElementById("valRendaMin").textContent = fmtBRL(c.rendaMin) + "/mês";
-
-  // Caminhos
-  document.getElementById("camBtnDir").classList.toggle("ativo", state.caminhoView === "dir");
-  document.getElementById("camBtnQa").classList.toggle("ativo", state.caminhoView === "qa");
-  document.getElementById("camDir").style.display = state.caminhoView === "dir" ? "block" : "none";
-  document.getElementById("camQa").style.display = state.caminhoView === "qa" ? "block" : "none";
-  document.getElementById("camEcoAno").innerHTML = "+" + fmtBRL(c.ecoAno) + " <small>a mais</small>";
-  document.getElementById("camQaPct").innerHTML = c.pctQaAno.toFixed(1).replace(".", ",") + "% <small>no 1º ano</small>";
-  document.getElementById("camQaResumo").textContent =
-    "1º aluguel de corretagem (" + fmtBRL(c.aluguel) + ") + taxa mensal de " + fmtBRL(c.taxaQaMes) +
-    (c.qaPiso ? " (piso mínimo)" : " (9,3%)") + ". Em contrato de 30 meses, dilui pra cerca de 12,3%.";
-
-  // Checklist tabs
-  document.getElementById("chkTabDir").classList.toggle("ativo", state.trilha === "dir");
-  document.getElementById("chkTabQa").classList.toggle("ativo", state.trilha === "qa");
-
-  renderGarantiasInto("garGridInicio");
-  renderGarantiasInto("garGridCaminhos");
+  const imv = getImovelAtivo();
+  document.getElementById("sbSub").textContent = state.carteiraView === "todos" && state.tab === "inicio"
+    ? "Carteira (" + state.imoveis.length + " imóveis)"
+    : imv.nome;
+  renderPropBar();
+  renderInicio();
+  renderObra();
+  renderCaminhos();
   renderChecklist();
   renderModelos();
 }
@@ -1346,45 +2159,26 @@ function renderAll() {
 const cv = document.getElementById("confete"), cx = cv.getContext("2d");
 let pecas = [], loop = false;
 function rs() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }
-rs();
-addEventListener("resize", rs);
+rs(); addEventListener("resize", rs);
 function confete() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const cores = ["#1F5E4B", "#1C1B18", "#E5E0D5", "#9A4D2A", "#FFFFFF"];
   const W = cv.width;
-  for (let i = 0; i < 120; i++) {
-    pecas.push({
-      x: W / 2 + (Math.random() - .5) * W * .45,
-      y: -16 * devicePixelRatio,
-      vx: (Math.random() - .5) * 12,
-      vy: Math.random() * -5 - 2,
-      r: Math.random() * Math.PI,
-      vr: (Math.random() - .5) * .28,
-      w: (6 + Math.random() * 6) * devicePixelRatio,
-      h: (8 + Math.random() * 8) * devicePixelRatio,
-      c: cores[i % cores.length],
-      o: 1
-    });
+  for (let i = 0; i < 110; i++) {
+    pecas.push({ x: W / 2 + (Math.random() - .5) * W * .45, y: -16 * devicePixelRatio, vx: (Math.random() - .5) * 12, vy: Math.random() * -5 - 2, r: Math.random() * Math.PI, vr: (Math.random() - .5) * .28, w: (6 + Math.random() * 6) * devicePixelRatio, h: (8 + Math.random() * 8) * devicePixelRatio, c: cores[i % cores.length], o: 1 });
   }
   if (!loop) tick();
 }
 function tick() {
-  loop = true;
-  cx.clearRect(0, 0, cv.width, cv.height);
+  loop = true; cx.clearRect(0, 0, cv.width, cv.height);
   pecas.forEach(p => {
     p.vy += .22; p.vx *= .99; p.x += p.vx; p.y += p.vy * 1.35; p.r += p.vr;
     if (p.y > cv.height * .7) p.o -= .022;
-    cx.save();
-    cx.globalAlpha = Math.max(0, p.o);
-    cx.translate(p.x, p.y);
-    cx.rotate(p.r);
-    cx.fillStyle = p.c;
-    cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 2)));
-    cx.restore();
+    cx.save(); cx.globalAlpha = Math.max(0, p.o); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c;
+    cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 2))); cx.restore();
   });
   pecas = pecas.filter(p => p.o > 0 && p.y < cv.height + 50);
-  if (pecas.length) requestAnimationFrame(tick);
-  else { loop = false; cx.clearRect(0, 0, cv.width, cv.height); }
+  if (pecas.length) requestAnimationFrame(tick); else { loop = false; cx.clearRect(0, 0, cv.width, cv.height); }
 }
 
 // ===== PWA (ANDROID + OFFLINE) =====
@@ -1395,75 +2189,32 @@ const pwaDismissed = (() => { try { return localStorage.getItem("viviane_pwa_dis
 function atualizaCardPwa() {
   const card = document.getElementById("pwaCard");
   if (!card) return;
-  if (isStandalone || pwaDismissed) {
-    card.style.display = "none";
-    return;
-  }
+  if (isStandalone || pwaDismissed) { card.style.display = "none"; return; }
   const btn = document.getElementById("btnInstallPwa");
-  if (deferredInstallPrompt && btn) {
-    btn.style.display = "inline-flex";
-  }
+  if (deferredInstallPrompt && btn) btn.style.display = "inline-flex";
 }
-
-window.addEventListener("beforeinstallprompt", e => {
-  e.preventDefault();
-  deferredInstallPrompt = e;
-  atualizaCardPwa();
-});
-
-window.addEventListener("appinstalled", () => {
-  deferredInstallPrompt = null;
-  const card = document.getElementById("pwaCard");
-  if (card) card.style.display = "none";
-  toast("Aplicativo instalado na tela inicial!");
-});
-
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstallPrompt = e; atualizaCardPwa(); });
+window.addEventListener("appinstalled", () => { deferredInstallPrompt = null; const c = document.getElementById("pwaCard"); if (c) c.style.display = "none"; toast("Aplicativo instalado na tela inicial!"); });
 function instalarPwa() {
-  if (!deferredInstallPrompt) {
-    toggleAjudaPwa(true);
-    return;
-  }
+  if (!deferredInstallPrompt) { toggleAjudaPwa(true); return; }
   deferredInstallPrompt.prompt();
-  deferredInstallPrompt.userChoice.then(res => {
-    if (res && res.outcome === "accepted") {
-      toast("Instalando na tela inicial...");
-    }
-    deferredInstallPrompt = null;
-    const btn = document.getElementById("btnInstallPwa");
-    if (btn) btn.style.display = "none";
-  });
+  deferredInstallPrompt.userChoice.then(res => { if (res && res.outcome === "accepted") toast("Instalando na tela inicial..."); deferredInstallPrompt = null; const b = document.getElementById("btnInstallPwa"); if (b) b.style.display = "none"; });
 }
-
-function toggleAjudaPwa(forcarAbrir) {
+function toggleAjudaPwa(forcar) {
   const el = document.getElementById("pwaAjuda");
-  if (!el) return;
-  el.style.display = forcarAbrir ? "block" : (el.style.display === "none" ? "block" : "none");
+  if (el) el.style.display = forcar ? "block" : (el.style.display === "none" ? "block" : "none");
 }
-
 function fecharPwaCard() {
-  const card = document.getElementById("pwaCard");
-  if (card) card.style.display = "none";
+  const c = document.getElementById("pwaCard"); if (c) c.style.display = "none";
   try { localStorage.setItem("viviane_pwa_dismissed", "1"); } catch {}
 }
-
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
-  });
+  window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {}); });
 }
 
 // ===== INIT =====
-document.getElementById("inAluguel").value = state.aluguel;
-document.getElementById("inCond").value = state.cond;
-document.getElementById("inIptu").value = state.iptu;
-document.getElementById("mInq").value = state.campos.inq;
-document.getElementById("mCpf").value = state.campos.cpf;
-document.getElementById("mInicio").value = state.campos.inicio;
-document.getElementById("mVenc").value = state.campos.venc;
-
 atualizaCardPwa();
-irTab(state.tab);
-renderAll();
+irTab(state.tab || "inicio");
 </script>
 </body>
 </html>

@@ -1,8 +1,8 @@
 {
   "id": "/aluguel-vila-remedios/",
-  "name": "Plano de Aluguel · Viviane",
-  "short_name": "Aluguel Apê",
-  "description": "Plano de ação, simulador, checklist e modelos prontos para o apartamento na Vila dos Remédios.",
+  "name": "Imóveis da Viviane · Gestão e Obra",
+  "short_name": "Meus Imóveis",
+  "description": "Carteira de imóveis, obra e cotações, simulador de aluguel, checklist e modelos prontos.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
