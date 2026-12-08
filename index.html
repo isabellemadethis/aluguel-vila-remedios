@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="theme-color" content="#F8F7F4">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Aluguel Apê">
 <title>Plano de Aluguel · Viviane · Vila dos Remédios</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231F5E4B'/%3E%3Cpath d='M18 32L32 20l14 12v14a2 2 0 0 1-2 2h-8v-9h-8v9h-8a2 2 0 0 1-2-2z' fill='none' stroke='%23F8F7F4' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <style>
 :root{
   --fundo:#F8F7F4;
@@ -378,6 +384,26 @@ h2.sec-t{font:600 17px/1.25 var(--sans);letter-spacing:-.01em}
         <p class="small">Toque na opção que o inquilino escolher para ver o valor exato e já atualizar o contrato e a mensagem de WhatsApp.</p>
 
         <div class="gar-grid" id="garGridInicio"></div>
+      </div>
+
+      <!-- Instalar como aplicativo (Android + iPhone) -->
+      <div class="card s2" id="pwaCard">
+        <div class="card-h" style="margin-bottom:6px">
+          <div>
+            <span class="rot">Na tela inicial do celular</span>
+            <h2 class="sec-t" style="margin-top:3px">Instalar como aplicativo</h2>
+          </div>
+          <button class="btn sm sua" type="button" style="background:var(--card)" onclick="fecharPwaCard()" aria-label="Fechar aviso">Agora não</button>
+        </div>
+        <p class="small" id="pwaDesc">Fica com ícone próprio na tela inicial, abre em tela cheia e funciona mesmo sem internet.</p>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn ac sm" type="button" id="btnInstallPwa" style="display:none" onclick="instalarPwa()">Instalar app no celular</button>
+          <button class="btn sua sm" type="button" id="btnHelpPwa" style="background:var(--card)" onclick="toggleAjudaPwa()">Ver como instalar (Android / iPhone)</button>
+        </div>
+        <div id="pwaAjuda" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--borda);font-size:13px;line-height:1.5;color:var(--tx)">
+          <strong>No Android (Chrome):</strong> toque nos 3 pontinhos <strong>⋮</strong> no canto superior direito e escolha <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>.<br>
+          <strong>No iPhone (Safari):</strong> toque no ícone de compartilhar (quadrado com seta pra cima) e depois em <strong>"Adicionar à Tela de Início"</strong>.
+        </div>
       </div>
     </section>
 
@@ -1361,6 +1387,71 @@ function tick() {
   else { loop = false; cx.clearRect(0, 0, cv.width, cv.height); }
 }
 
+// ===== PWA (ANDROID + OFFLINE) =====
+let deferredInstallPrompt = null;
+const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+const pwaDismissed = (() => { try { return localStorage.getItem("viviane_pwa_dismissed") === "1"; } catch { return false; } })();
+
+function atualizaCardPwa() {
+  const card = document.getElementById("pwaCard");
+  if (!card) return;
+  if (isStandalone || pwaDismissed) {
+    card.style.display = "none";
+    return;
+  }
+  const btn = document.getElementById("btnInstallPwa");
+  if (deferredInstallPrompt && btn) {
+    btn.style.display = "inline-flex";
+  }
+}
+
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  atualizaCardPwa();
+});
+
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  const card = document.getElementById("pwaCard");
+  if (card) card.style.display = "none";
+  toast("Aplicativo instalado na tela inicial!");
+});
+
+function instalarPwa() {
+  if (!deferredInstallPrompt) {
+    toggleAjudaPwa(true);
+    return;
+  }
+  deferredInstallPrompt.prompt();
+  deferredInstallPrompt.userChoice.then(res => {
+    if (res && res.outcome === "accepted") {
+      toast("Instalando na tela inicial...");
+    }
+    deferredInstallPrompt = null;
+    const btn = document.getElementById("btnInstallPwa");
+    if (btn) btn.style.display = "none";
+  });
+}
+
+function toggleAjudaPwa(forcarAbrir) {
+  const el = document.getElementById("pwaAjuda");
+  if (!el) return;
+  el.style.display = forcarAbrir ? "block" : (el.style.display === "none" ? "block" : "none");
+}
+
+function fecharPwaCard() {
+  const card = document.getElementById("pwaCard");
+  if (card) card.style.display = "none";
+  try { localStorage.setItem("viviane_pwa_dismissed", "1"); } catch {}
+}
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+  });
+}
+
 // ===== INIT =====
 document.getElementById("inAluguel").value = state.aluguel;
 document.getElementById("inCond").value = state.cond;
@@ -1370,6 +1461,7 @@ document.getElementById("mCpf").value = state.campos.cpf;
 document.getElementById("mInicio").value = state.campos.inicio;
 document.getElementById("mVenc").value = state.campos.venc;
 
+atualizaCardPwa();
 irTab(state.tab);
 renderAll();
 </script>
